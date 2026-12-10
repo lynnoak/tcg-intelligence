@@ -1,0 +1,30 @@
+# Preliminary research registry; not an ingestion configuration.
+sources:
+  - name: RiftDecks
+    base_url: https://riftdecks.com/
+    expected_data_types: unknown
+    access_method: unknown
+    permission_status: unknown
+    investigation_status: pending
+    enabled: false
+  - name: Riftools
+    base_url: https://www.riftools.app/
+    expected_data_types: unknown
+    access_method: unknown
+    permission_status: unknown
+    investigation_status: pending
+    enabled: false
+  - name: OpenRift
+    base_url: https://openrift.app/
+    expected_data_types: unknown
+    access_method: unknown
+    permission_status: unknown
+    investigation_status: pending
+    enabled: false
+  - name: RiftHunt
+    base_url: https://rifthunt.com/
+    expected_data_types: unknown
+    access_method: unknown
+    permission_status: unknown
+    investigation_status: pending
+    enabled: false
