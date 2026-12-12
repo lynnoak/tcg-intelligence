@@ -1,0 +1,59 @@
+{
+  "acquisition_run": "20261210T142049Z-f8e714e7",
+  "normalization_version": "limitless-normalization/1",
+  "normalization_execution": "20261211T141902Z-9fb76d59",
+  "profile_execution": "20261211T123456Z-8bbdaf00",
+  "context": "H1 offline normalization and profiling; bounded inspection; real MongoDB retention unverified",
+  "counts": {
+    "tournaments": 10,
+    "standings": 479,
+    "decks": 446,
+    "deck_cards": 11325,
+    "source_card_printings": 525,
+    "observation_groups": 10,
+    "unknown_completion": 10,
+    "reported_participants": 479,
+    "explicit_null_placement": 24,
+    "known_archetype": 454,
+    "entries_with_source_set": 11325,
+    "entries_with_source_printing": 11325,
+    "expected_size_decks": 446
+  },
+  "decklist_coverage": {
+    "online": {
+      "available": 446,
+      "standing_count": 446
+    },
+    "in_person": {
+      "available": 0,
+      "standing_count": 33
+    },
+    "standard": {
+      "available": 446,
+      "standing_count": 472
+    },
+    "gym_leader_challenge": {
+      "available": 0,
+      "standing_count": 7
+    }
+  },
+  "event_modes": {
+    "online": 7,
+    "in_person": 3
+  },
+  "unknown_or_unavailable": [
+    "verified completion",
+    "verified event geography",
+    "approved stable player identity",
+    "verified gameplay-card mapping",
+    "authoritative card catalog",
+    "verified legality",
+    "prices",
+    "comparable historical coverage"
+  ],
+  "references": [
+    "docs/data_sources/limitless_data_quality.md",
+    "docs/architecture/normalization_design.md",
+    "docs/architecture/database_validation.md"
+  ]
+}

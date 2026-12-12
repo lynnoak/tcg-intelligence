@@ -1,0 +1,406 @@
+{
+  "B1-001": {
+    "grain": "tournament",
+    "numerator": "Distinct observed tournament IDs",
+    "denominator": null,
+    "unit": "events",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "Calendar coverage",
+    "validation_plan": "Compare a hand-checked fixture, independent Python and MongoDB aggregation.",
+    "reference_example": "tournament_count"
+  },
+  "B1-002": {
+    "grain": "tournament",
+    "numerator": "Sum of valid reported participant counts",
+    "denominator": null,
+    "unit": "participant-events",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "Observed participation volume",
+    "validation_plan": "Compare a hand-checked fixture, independent Python and MongoDB aggregation.",
+    "reference_example": "reported_participation"
+  },
+  "B1-003": {
+    "grain": "tournament",
+    "numerator": "Sum of valid reported participant counts",
+    "denominator": "Eligible events with valid reported count",
+    "unit": "participants per event",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "Average event capacity",
+    "validation_plan": "Add a hand-checked scoped cohort in the analytical implementation phase.",
+    "reference_example": null
+  },
+  "B1-004": {
+    "grain": "tournament",
+    "numerator": "Median valid reported participant count",
+    "denominator": null,
+    "unit": "participants",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "Typical event size",
+    "validation_plan": "Add a hand-checked scoped cohort in the analytical implementation phase.",
+    "reference_example": null
+  },
+  "B3-001": {
+    "grain": "format",
+    "numerator": "Distinct events with verified format",
+    "denominator": null,
+    "unit": "events",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "Format supply",
+    "validation_plan": "Add a hand-checked scoped cohort in the analytical implementation phase.",
+    "reference_example": null
+  },
+  "B3-004": {
+    "grain": "mode",
+    "numerator": "Events in mode",
+    "denominator": "Events with verified mode",
+    "unit": "proportion",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "Channel mix",
+    "validation_plan": "Add a hand-checked scoped cohort in the analytical implementation phase.",
+    "reference_example": null
+  },
+  "B3-005": {
+    "grain": "mode",
+    "numerator": "Sum of valid reported participant counts in mode",
+    "denominator": null,
+    "unit": "participant-events",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "Participation by channel",
+    "validation_plan": "Add a hand-checked scoped cohort in the analytical implementation phase.",
+    "reference_example": null
+  },
+  "B4-002": {
+    "grain": "archetype",
+    "numerator": "Eligible standings classified as selected archetype",
+    "denominator": "All eligible standings with known archetype",
+    "unit": "proportion",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "archetype"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of",
+      "archetype"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "Observed archetype composition",
+    "validation_plan": "Add a hand-checked scoped cohort in the analytical implementation phase.",
+    "reference_example": null
+  },
+  "C1-001": {
+    "grain": "source_printing",
+    "numerator": "Distinct composition-qualified decks with the source printing",
+    "denominator": "All composition-qualified eligible available decks",
+    "unit": "proportion",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "source_printing"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of",
+      "source_printing"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "Printing adoption",
+    "validation_plan": "Compare a hand-checked fixture, independent Python and MongoDB aggregation.",
+    "reference_example": "printing_inclusion"
+  },
+  "C1-002": {
+    "grain": "source_printing",
+    "numerator": "Sum of valid copies of the source printing",
+    "denominator": null,
+    "unit": "copies",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "source_printing"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of",
+      "source_printing"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "Observed deck-space volume",
+    "validation_plan": "Compare a hand-checked fixture, independent Python and MongoDB aggregation.",
+    "reference_example": "printing_copies"
+  },
+  "C1-003": {
+    "grain": "source_printing",
+    "numerator": "Sum of valid copies of the source printing",
+    "denominator": "Distinct eligible decks including the source printing",
+    "unit": "copies per including deck",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "source_printing"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of",
+      "source_printing"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "In-list copy decisions",
+    "validation_plan": "Add a hand-checked scoped cohort in the analytical implementation phase.",
+    "reference_example": null
+  },
+  "C1-004": {
+    "grain": "source_printing",
+    "numerator": "Sum of valid copies of the source printing",
+    "denominator": "All composition-qualified eligible decks",
+    "unit": "copies per deck",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "source_printing"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of",
+      "source_printing"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "Overall printing footprint",
+    "validation_plan": "Add a hand-checked scoped cohort in the analytical implementation phase.",
+    "reference_example": null
+  },
+  "C2-001": {
+    "grain": "source_set",
+    "numerator": "Attributed copies for the source set",
+    "denominator": "All eligible copies with known set attribution",
+    "unit": "proportion",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "source_set"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of",
+      "source_set"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "Source-set copy share",
+    "validation_plan": "Compare a hand-checked fixture, independent Python and MongoDB aggregation.",
+    "reference_example": "set_copy_share"
+  },
+  "C2-002": {
+    "grain": "source_set",
+    "numerator": "Distinct set-assessable eligible decks with the source set",
+    "denominator": "All set-assessable eligible decks",
+    "unit": "proportion",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "source_set"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of",
+      "source_set"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "Source-set reach",
+    "validation_plan": "Compare a hand-checked fixture, independent Python and MongoDB aggregation.",
+    "reference_example": "set_penetration"
+  },
+  "C8-001": {
+    "grain": "standing",
+    "numerator": "Eligible standings with available decklists",
+    "denominator": "All eligible standing rows",
+    "unit": "proportion",
+    "dimensions": [
+      "provider",
+      "game",
+      "format",
+      "mode"
+    ],
+    "filters": [
+      "provider",
+      "game",
+      "format",
+      "mode",
+      "scheduled_utc_window",
+      "acquisition_id",
+      "observation_id",
+      "as_of"
+    ],
+    "window": "Explicit UTC scheduled event interval or explicit selected acquisition. Comparable windows required for comparisons.",
+    "dashboard_use": "Decklist coverage disclosure",
+    "validation_plan": "Compare a hand-checked fixture, independent Python and MongoDB aggregation.",
+    "reference_example": "decklist_coverage"
+  }
+}

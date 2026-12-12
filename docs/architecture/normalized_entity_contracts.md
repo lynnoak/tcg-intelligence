@@ -1,0 +1,34 @@
+# Normalized entity interchange contracts
+
+The validated entities are database-ready interchange records. Phase 0.2.2b.3.3 verifies these records before loading them under the [implemented MongoDB contracts](mongodb_collection_contracts.md). The interchange contract includes explicit tournament observation groups in the manifest, omission of all player fields, explicit record dispositions, and a bounded observed-name projection. Location, actual start, actual end and canonical gameplay identity remain unverified and are omitted.
+
+## Common fields and serialization
+
+All five entities require `_id`, `provider`, `game` (nonempty BSON strings), `disposition` (enum string), and `lineage` and `processing` (BSON objects). Lineage requires provider, game, acquisition run ID, snapshot observation SHA-256 ID, endpoint, snapshot-relative path, response SHA-256, exact JSON Pointer, and `acquired_at` (BSON date). Processing includes schema version (BSON int), normalization version (string), and `processed_at` (date). Keep acquisition, processing and source scheduled dates separate. MongoDB persistence owns `created_at` and `updated_at` and assigns them later.
+
+JSONL uses UTC ISO 8601 timestamp strings. Rehydrate validated model instances before BSON conversion. `bson_document()` retains native aware UTC datetimes and BSON-encodable Python types. BSON temporal precision is milliseconds, so preserve the original source/acquisition precision in raw evidence. Native integer fields are BSON int or long depending on magnitude. Arrays remain list-valued for future explicitly typed analytical exports. Optional unset fields are omitted. An explicit source null remains BSON null when supported. An invalid optional value is omitted with an issue. The workflow avoids defaulting unknown numeric values to zero.
+
+| Collection and grain | Required fields beyond the shared envelope | Optional fields and BSON types | Candidate MongoDB constraints and query indexes |
+| --- | --- | --- | --- |
+| `tournaments`, one current source-scoped tournament | `source_tournament_id`, `observation_group_id`, event mode and completion (strings), observed standing count (nonnegative int/long) | Name, format and platform (strings or null), scheduled start (date or null), reported participants (int/long or null), organizer (object or null), phase configuration (array or null), visibility and submission flag (boolean or null) | Unique provider + game + source tournament ID. Index game/format/scheduled start and status. Validate enum values, counts, and date/null shape. |
+| `standings`, one source observation per standings snapshot member | Tournament/group IDs and decklist-state string | Placement (positive int/long or null), drop marker (int/long or null), record including W/L/T (object with nullable ints), archetype (object with nullable strings) | Unique `_id`. Index tournament + observation group + placement. Validate references before inserts. No rank or player uniqueness constraint. |
+| `decks`, one present deck node in a standing snapshot | Tournament/group/standing IDs, structural status, quantity completeness, categories (array), nullable total quantity and expected size (int/long), size status and legality | Format (string or null). Each category element contains a category string, nonnegative entry count and valid-quantity count. | Unique `_id`, candidate standing + exact node pointer uniqueness. Index tournament + group. Validate enums and bounded nonnegative counts. |
+| `deck_cards`, one entry at a deck category and ordinal | Tournament/group/deck IDs, source category and ordinal (nonnegative int/long) | Name, set code and collector number (exact strings or null), quantity (positive int/long or null), source-printing ID (string when usable) | Unique deck + category + ordinal and unique `_id`. Index source printing + deck. Enforce type and reference consistency. Keep repeated printings separate. |
+| `source_card_printings`, one scoped printing tuple | Set code and collector number strings, observed names (array of up to five exact strings), distinct-name count, observation count, name-status enum | Representative lineage is the shared source evidence. All eligible supporting entries reference this document. | Unique provider + game + set + collector number using exact string collation. Index provider + game + set. Validate bounded arrays and status/count consistency. |
+
+Upsert tournaments and source printings by their stable scoped keys. The tournament upsert should select an approved observation group and retain former evidence. Printing projections must reconcile observation evidence across runs without incrementing counts merely because a run was replayed. Cross-run labels can conflict and must remain distinct. Insert standing, deck and card observation IDs idempotently. Treat differing content for an already-known observation ID and normalization version as an integrity issue. Confirm candidate indexes against H2/H3 before making uniqueness claims beyond the specified identity grain. Keep quarantined records out of the ordinary loader and preserve the local evidence. Collection validators and reference checks have separate roles.
+
+## Synthetic document examples
+
+Each row adds the common envelope. IDs below are illustrative and abbreviated. Values are synthetic. ISO strings in JSON become BSON dates at the future loading boundary.
+
+| Entity | Example fields |
+| --- | --- |
+| Tournament | `{"_id":"tournament:v1:...","source_tournament_id":"synthetic-event","observation_group_id":"group","scheduled_start_at":"2026-01-01T10:00:00Z","format_id":"STANDARD","event_mode":"online","reported_participant_count":2,"observed_standing_count":2,"completion_status":"unknown"}` |
+| Standing | `{"_id":"standing:v1:...","tournament_id":"tournament:v1:...","observation_group_id":"group","placement":null,"record":{"wins":1},"decklist_state":"present"}` |
+| Deck | `{"_id":"deck:v1:...","standing_id":"standing:v1:...","tournament_id":"tournament:v1:...","observation_group_id":"group","structural_status":"valid","total_valid_quantity":60,"quantity_completeness":"complete","categories":[{"category":"pokemon","entry_count":1,"valid_quantity_count":1}],"expected_size":60,"size_status":"expected","legality_status":"unknown"}` |
+| Deck card | `{"_id":"deck-card:v1:...","deck_id":"deck:v1:...","tournament_id":"tournament:v1:...","observation_group_id":"group","category":"pokemon","ordinal":0,"name":"Synthetic card","set_code":"TEST","collector_number":"001a","quantity":60,"source_printing_id":"source-printing:v1:..."}` |
+| Source printing | `{"_id":"source-printing:v1:...","set_code":"TEST","collector_number":"001a","observed_names":["Synthetic card"],"distinct_name_count":1,"observation_count":1,"name_status":"consistent"}` |
+
+The synthetic quantity example illustrates the storage fields. Card-copy legality has no bearing on the example.
+
