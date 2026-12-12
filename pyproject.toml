@@ -4,7 +4,17 @@ version = "0.1.0"
 description = "Competitive meta and market intelligence for trading card games"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = ["httpx", "beautifulsoup4", "pydantic", "pydantic-settings", "pandas", "pyarrow", "duckdb", "python-dotenv"]
+dependencies = [
+    "httpx",
+    "beautifulsoup4",
+    "pydantic",
+    "pydantic-settings",
+    "pandas",
+    "pyarrow",
+    "duckdb",
+    "python-dotenv",
+    "pymongo>=4.20.3",
+]
 
 [dependency-groups]
 dev = ["pytest", "pytest-cov", "ruff", "jupyterlab", "ipykernel"]

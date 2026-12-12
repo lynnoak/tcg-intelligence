@@ -1,30 +1,38 @@
 # Preliminary research registry; not an ingestion configuration.
 sources:
+  - name: Limitless TCG
+    base_url: https://play.limitlesstcg.com/api
+    expected_data_types: [tournaments, standings, decklists]
+    access_method: documented_api
+    permission_status: public_api_access_redistribution_unverified
+    investigation_status: phase_0_2_1_sampled
+    priority: primary
+    enabled: false
   - name: RiftDecks
     base_url: https://riftdecks.com/
     expected_data_types: unknown
     access_method: unknown
     permission_status: unknown
-    investigation_status: pending
+    investigation_status: deferred
     enabled: false
   - name: Riftools
     base_url: https://www.riftools.app/
     expected_data_types: unknown
     access_method: unknown
     permission_status: unknown
-    investigation_status: pending
+    investigation_status: deferred
     enabled: false
   - name: OpenRift
     base_url: https://openrift.app/
     expected_data_types: unknown
     access_method: unknown
     permission_status: unknown
-    investigation_status: pending
+    investigation_status: deferred
     enabled: false
   - name: RiftHunt
     base_url: https://rifthunt.com/
     expected_data_types: unknown
     access_method: unknown
     permission_status: unknown
-    investigation_status: pending
+    investigation_status: deferred
     enabled: false
