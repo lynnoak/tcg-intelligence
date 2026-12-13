@@ -1,10 +1,21 @@
-# TCG Intelligence — Competitive Ecosystem, Product Adoption & Market Intelligence Platform
+# TCG Intelligence — Card Adoption & Product Intelligence Platform
 
-TCG Intelligence is an independent portfolio project focused on the Pokémon Trading Card Game, unaffiliated with Pokémon, Limitless TCG or any publisher. It is designed for hypothetical organized play, product, design, market intelligence and community teams, as well as organizers, retailers, competitive players and analysts.
+TCG Intelligence is an independent Pokémon TCG portfolio project for distributors, wholesalers and retailers. The planned dashboard and AI analyst will explain observed card usage and expansion-set adoption. The project is unaffiliated with Pokémon, Limitless TCG or any publisher.
 
-The [business framework](docs/business/README.md) connects decisions to versioned KPI definitions and data requirements across competitive ecosystem health, new set performance, and market demand and competitive affordability. Competitive usage and set adoption are demand proxies. Price signals support estimated deck acquisition costs. Publisher sales and actual player purchase data are unavailable.
+The active scope covers recorded card printings, expansion sets and optional secondary-market prices. Tournament and standing data provide context and provenance. Usage describes observed competitive deck composition. Sales, inventory demand, sealed purchases and consumer market share are outside the evidence. Real H1 database loading remains blocked pending documented retention permission. [Active requirements](docs/business/card_adoption_scope.md) · [Source confirmation](docs/data_sources/card_adoption_sources.md)
 
 ## Status and architecture
+
+The published synthetic Portfolio Dataset v1 cohort is ready for Dashboard development. Real acquisition and persistent ingestion remain gated by the storage decision. The delivery validation includes measured database sizes, six reconciled metrics and exact query and Compass examples. [Portfolio delivery validation](docs/architecture/portfolio_delivery_validation.md)
+
+- Bounded real API feasibility checks verified Limitless Play pagination and exact or reviewed padding matches to five English TCGdex sets. The existing real H1 archive supports offline exploratory analysis. [Source confirmation](docs/data_sources/card_adoption_sources.md)
+- Portfolio Dataset v1 freezes 13 complete UTC weeks, samples up to five online Standard tournament candidates per week and retains eligible observations from unique source placements 1–64. Minimized evidence records selection and coverage, original response digests and a verified retained payload hash. The real cohort has not been acquired or ingested. [Sampling and evidence contract](docs/architecture/portfolio_dataset_v1.md)
+- Generic JSON schema discovery and statistical profiling feed typed normalization and data-quality checks. The local MongoDB loader verifies references, publishes coherent observation groups, and supports interrupted-load recovery and idempotent replay. [Architecture](docs/architecture.md)
+- The query interface provides card inclusion, total copies, mean copies per including deck, set penetration, set usage share, and Top-5 concentration. It returns date and identity filters, rankings, weekly or monthly slices, denominators, coverage and provenance. All six metrics were validated against published synthetic data. [Analytics bootstrap](docs/architecture/card_adoption_bootstrap.md)
+
+The milestone is **synthetic data ready for Dashboard, real storage blocked**. Dashboard is next. LLM tool calling, RAG and agent development remain planned. [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md)
+
+The engineering foundation is implemented and validated with synthetic data. The following phase history records the broader design that preceded the scope revision. The original 148-KPI catalog and 15-MVP selection remain historical baselines.
 
 Phase 0.2.2a specifies business requirements, KPI definitions and the conceptual warehouse. Dataset A is the existing raw provenance foundation. Dataset B is proposed tournament and standings intelligence. Dataset C is proposed card, deck and market intelligence, linked through shared warehouse dimensions. KPI computation, production acquisition, warehouse tables, dashboards, ML and RAG/Agent tools remain planned. [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md)
 
@@ -67,6 +78,15 @@ uv run --offline python scripts/verify_database.py
 
 This uses an unauthenticated local server at `mongodb://127.0.0.1:27018/`. Keep its named volume during normal development. [Deployment, daily commands, and Compass](docs/architecture/database_deployment.md)
 
+### Synthetic portfolio demo
+
+After MongoDB setup, choose a new evidence directory and unused synthetic database name. This exercises mocked acquisition, Top-64 minimization, publication, failure recovery and replay. It requires no live data API calls.
+
+```powershell
+uv run --offline python scripts/run_portfolio_ingestion.py --mode synthetic --evidence-dir data/processed/portfolio/demo --target tcg_intelligence_ingestion_test_01234567 --apply
+uv run --offline python scripts/query_card_adoption.py --synthetic-database tcg_intelligence_ingestion_test_01234567 --portfolio-evidence data/processed/portfolio/demo --metric C1-001 --start 2026-01-01 --end 2026-01-05 --set-code TEST --collector-number 001
+```
+
 ## Project language
 
 English is the default for project-authored code, documentation, development workflows, and user-facing messages. Future interfaces use English as their default and fallback and can add other languages when needed. Project text uses UTF-8 where supported. Source data and intentional multilingual fixtures keep their original Unicode text and provenance. Language preferences are independent of data encoding, currency, timezone, and regional formatting. [Contributor policy](AGENTS.md#project-language-and-internationalization-policy)
@@ -75,6 +95,6 @@ English is the default for project-authored code, documentation, development wor
 
 The [source registry](configs/sources.yaml) is for research. Limitless Play is the primary candidate, and the Riftbound sources are deferred. The experiment keeps raw and derived data local under Git-ignored directories. Redistribution rights remain unverified. Only explicitly approved, non-sensitive sample data may be committed.
 
-The current implementation uses documented Limitless Play routes and is limited to accessible recent entries. Phase 0.2.1 validated 10 entries with completion unverified. Play and the main Limitless tournament database cover different collections. Historical pagination, accessible dates, major championship coverage, completion evidence and long-term retention remain open. The sample ran anonymously under an advertised 50 requests per 300 seconds. [Investigation](docs/data_sources/limitless_tcg.md)
+Phase 0.2.1 validated 10 H1 entries with completion unverified. Later documented listing probes reached beyond six months and did not verify continuous historical decklist coverage. Limitless Play and the main Limitless tournament database cover different collections. [Investigation](docs/data_sources/limitless_tcg.md) · [Historical listing probes](docs/data_sources/card_adoption_sources.md#phase-023-live-feasibility-results)
 
-The next acquisition milestone is an engineering pilot of up to 300 accessible entries. Historical acquisition across multiple product release cycles is conditional on access, permissions, source coverage and data availability. Planned extensions include resumable pagination and backfills, incremental updates, documented date filters where supported, additional authorized access and tournament providers, permitted historical datasets, card catalogs, historical prices and additional games. [Acquisition strategy](docs/architecture/acquisition_extension_strategy.md)
+Persistent real Portfolio Dataset v1 storage remains pending a documented data-use decision. Raw API responses and new detailed real-data outputs stay outside Git. The synthetic workflow supports development independently. [Portfolio commands and storage gate](docs/architecture/portfolio_dataset_v1.md#commands-and-gates)

@@ -1,5 +1,7 @@
 # Business requirements
 
+The [active card adoption requirements](card_adoption_scope.md) supersede the broader product positioning below. The historical requirements remain available for provenance and KPI reconciliation. The active analytical layer excludes player identifiers, names and countries.
+
 **TCG Intelligence — Competitive Ecosystem, Product Adoption & Market Intelligence Platform** is an independent portfolio project, unaffiliated with Pokémon, Limitless TCG or any publisher. Pokémon TCG is the initial game.
 
 Hypothetical publisher users include organized play, product management, game design and balance, market intelligence, and community and engagement teams. Secondary stakeholders include tournament organizers, retailers, competitive players and market analysts. The platform aims to help them plan events, assess competitive adoption and examine affordability.

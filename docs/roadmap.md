@@ -1,5 +1,17 @@
 # Roadmap
 
+**Data Engineering & Analytics Foundation, v0.3.0.** Implementation complete and validated with synthetic data. Real Portfolio Dataset v1 delivery remains pending the storage decision. Dashboard MVP is the next development milestone. [Release notes](../CHANGELOG.md)
+
+## Active product roadmap
+
+1. **Focused card data acquisition.** Confirm Limitless permission and printing semantics, verify exact TCGdex mapping for a few sets, then validate bounded pagination and H2 sampling. Keep existing H1 evidence private.
+2. **Core card and set analytics.** Deliver source-printing inclusion and copies and source-set penetration and share. Add utilization and release-relative metrics as catalog and history evidence become available.
+3. **Business dashboard.** Provide a reproducible cohort explorer, adoption views and coverage disclosures for distributors, wholesalers and retailers.
+4. **AI Analyst Agent.** Use approved deterministic metric tools and retrieval over definitions and methodology. Consider a small applied ML experiment only where there is sufficient history and a useful evaluation baseline.
+5. **Evaluation and portfolio release.** Validate metric correctness, evidence, reproducibility, and publication permissions. Use synthetic evidence for public demos while real use remains unresolved.
+
+The phase records below preserve the original foundation scope and historical planning. Prioritize the active roadmap for new implementation.
+
 ## Phase 0 — Business and Data Source Investigation
 
 - **0.1** Environment and Repository Initialization. Complete.
@@ -15,9 +27,11 @@
   - **0.2.2b.3.3** MongoDB Collection Modeling, Indexing, Loading and Validation. Implemented and validated with synthetic data. H1 dry-run passed and live H1 loading awaits retention permission. [Validation](architecture/database_validation.md)
   - **0.2.2b.4** KPI Registry and Business Requirements Gap Analysis. Complete. The registry reconciles 148 canonical KPIs, assesses offline H1 evidence, and selects 15 P0 metrics. Seven examples validated with synthetic data. Real H1 database loading remains pending retention permission. [Registry](business/kpi_registry.md)
   - **0.2.2b.5** Integrated Profiling and Data Processing Pipeline. Complete. Synthetic execution, interrupted-load recovery and replay were verified. H1 offline preflight passed and real database ingestion remains retention-blocked. [Pipeline guide](architecture/pipeline_design.md)
-- **0.2.3** Tournament Eligibility, Completion Evidence and Historical Sampling Strategy. Planned.
-- **0.2.4** Reusable API Client and Acquisition Infrastructure. Planned.
-- **0.2.5** Initial Acquisition Pilot of up to 300 Accessible Tournament Entries. Planned.
+- **0.2.3** Focused API Validation and Card Identifier Matching. Feasibility probes complete. Historical listing reach verified and exact catalog match coverage measured. Historical decklist coverage, event completion and persistent retention remain open. [Results](data_sources/card_adoption_sources.md#phase-023-live-feasibility-results)
+- **0.2.4** Deterministic Card Matching and Focused Acquisition Client. Complete. Scoped padding verified for five English sets. Historical planning and read-only clients tested offline. Persistent H2 collection awaits the applicable storage decision. [Design and commands](architecture/focused_card_acquisition.md)
+- **0.2.5** Focused Data Acquisition and Analytics Bootstrap. Six source-based adoption metrics validated with published synthetic observations. Portfolio Dataset v1 supersedes H2-mini. Bounded validation and real persistent ingestion remain separate steps. [Bootstrap](architecture/card_adoption_bootstrap.md) · [Portfolio Dataset v1](architecture/portfolio_dataset_v1.md)
+- **Portfolio ingestion integration.** Minimized evidence, publication, failure recovery and replay verified with a guarded synthetic cohort. The six adoption metrics are ready for synthetic dashboard development. Authorized real acquisition and ingestion remain gated by storage conditions. [Portfolio workflow](architecture/portfolio_dataset_v1.md#commands-and-gates)
+- **Portfolio delivery validation.** Synthetic data ready for Dashboard. Real storage blocked. H1 compatibility, six KPI denominators, weekly and monthly output, and database isolation verified. [Measured status and Compass guide](architecture/portfolio_delivery_validation.md)
 - **0.2.6** Card Catalog, Set Metadata and Pricing Source Investigation. Planned.
 
 ## Phase 1 — Data Foundation and Data Warehouse

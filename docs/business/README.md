@@ -1,5 +1,7 @@
 # Business design
 
+The [active card adoption scope](card_adoption_scope.md) defines the current product and its ten core metrics. The documents below preserve the original business design and KPI baselines.
+
 Phase 0.2.2a defines proposed business measures and the data they require.
 
 1. [Business requirements](business_requirements.md) establishes the decision context and verified baseline.

@@ -1,4 +1,14 @@
-# Proposed architecture
+# Architecture
+
+## Active card adoption architecture
+
+The minimized Portfolio Dataset v1 workflow has verified synthetic publication and analytics. Its Dashboard-facing interface uses published snapshots and explicit cohort coverage. [Measured delivery status](architecture/portfolio_delivery_validation.md)
+
+Reuse the verified acquisition archive, normalized deck, deck-card and source-printing entities, MongoDB ingestion and published observation selector. Tournament and standing records supply cohort context and provenance. Analytical projections omit player name, identifier and country. Retain the source namespace internally and expose recorded printing identity as game, set code and string collector number within that namespace.
+
+After catalog rights and exact join coverage are verified, propose a small `card_sets` collection keyed by game, source set code and catalog edition scope. Store set name, exact catalog ID, verified release dates tagged by date kind and region or platform, and source reference and mapping version. Validate inventory membership from a permitted versioned catalog artifact before utilization reporting. Consider `card_prices` only after a provider, exact printing attribution and terms are verified. A minimal price observation would carry printing key, source, timestamp, currency, price type and available variant evidence. Player, match, organizer, gameplay equivalence and marketplace product collections are deferred. The implemented collections and retention gate remain in place. [Active requirements](business/card_adoption_scope.md) · [Source and rights review](data_sources/card_adoption_sources.md)
+
+## Historical design baseline
 
 Normalize authorized observations into a shared MongoDB operational database for Datasets B and C. Parquet is the planned analytical interchange format. Optional DuckDB marts can share conformed dimensions and serve dashboards, deterministic SQL tools, predictive services and a future AI Analyst. RAG supplies definitions and source context, while analytical tools calculate results and expose denominator, scope and evidence lineage.
 

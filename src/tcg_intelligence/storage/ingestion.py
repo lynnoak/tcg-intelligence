@@ -13,6 +13,7 @@ from pymongo import UpdateOne
 from pymongo.errors import BulkWriteError, DuplicateKeyError
 
 from tcg_intelligence.models.common import NORMALIZATION_VERSION, SCHEMA_VERSION
+from tcg_intelligence.validation.portfolio import PORTFOLIO_BATCH_PREFIX
 
 from .artifact_reader import ENTITY_MODELS, STORAGE_VERSION, ArtifactBatch, Document
 from .collections import inspect_schema
@@ -165,6 +166,8 @@ def _preflight(database: MongoDatabase, docs: dict[str, list[Document]], batch_i
                 {"_id": row["ingestion_batch_id"], "status": "succeeded"}
             )
             for row in competitors
+            if row["ingestion_batch_id"].startswith(PORTFOLIO_BATCH_PREFIX)
+            == batch_id.startswith(PORTFOLIO_BATCH_PREFIX)
         ):
             raise DatabaseCheckError(
                 "Different published observations have the same ordering timestamp."
@@ -359,10 +362,17 @@ def select_observations(
     acquisition_id: str | None = None,
     observation_id: str | None = None,
     as_of: datetime | None = None,
+    portfolio: bool | None = False,
 ) -> list[Document]:
     """Select one verified and published snapshot per tournament, with no silent ties."""
     query: Document = {
-        "ingestion_batch_id": {"$in": _published_ids(database)},
+        "ingestion_batch_id": {
+            "$in": [
+                key
+                for key in _published_ids(database)
+                if portfolio is None or key.startswith(PORTFOLIO_BATCH_PREFIX) == portfolio
+            ]
+        },
         "verification_status": "verified",
     }
     if acquisition_id is not None:
@@ -383,6 +393,15 @@ def select_observations(
     ):
         previous = chosen.get(row["tournament_id"])
         if previous is not None and previous["observed_at"] == row["observed_at"]:
+            if portfolio is None:
+                previous_portfolio = previous["ingestion_batch_id"].startswith(
+                    PORTFOLIO_BATCH_PREFIX
+                )
+                row_portfolio = row["ingestion_batch_id"].startswith(PORTFOLIO_BATCH_PREFIX)
+                if previous_portfolio != row_portfolio:
+                    if previous_portfolio:
+                        chosen[row["tournament_id"]] = row
+                    continue
             raise DatabaseCheckError(
                 "Multiple published observations share the latest ordering timestamp."
             )
@@ -413,7 +432,7 @@ def _projection_payloads(
     database: MongoDatabase, artifact: ArtifactBatch
 ) -> Iterator[tuple[str, Document]]:
     affected = {row.id for row in artifact.batch.tournaments}
-    for observation in select_observations(database):
+    for observation in select_observations(database, portfolio=None):
         if observation["tournament_id"] in affected:
             yield (
                 "tournaments",

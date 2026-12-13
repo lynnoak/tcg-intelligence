@@ -24,6 +24,7 @@ from tcg_intelligence.models.common import (
 from tcg_intelligence.models.entities import CategoryCounts
 from tcg_intelligence.profiling import json_pointer
 from tcg_intelligence.validation.pokemon import check_deck, valid_quantity
+from tcg_intelligence.validation.portfolio import COHORT_POLICY, EVENT_LIMIT, select_top64
 
 type Values = dict[str, Any]
 type Check = Callable[[Any], bool]
@@ -280,6 +281,8 @@ def _tournament(
     group: TournamentObservation,
     standing_count: int,
     row: _Row,
+    *,
+    full_standing_count: int | None = None,
 ) -> Tournament:
     data = detail.value
     values = _precedence(data, listing.value, row, group.listing)
@@ -301,7 +304,9 @@ def _tournament(
     if online is not None and mode == "unknown":
         row.note("invalid_event_mode", "/isOnline", "Event mode must be a native boolean.")
     reported = values.get("reported_participant_count")
-    if reported is not None and reported != standing_count:
+    if reported is not None and reported != (
+        standing_count if full_standing_count is None else full_standing_count
+    ):
         row.note("participant_count_mismatch", "/players", "Reported and observed counts differ.")
     row.note(
         "completion_unknown",
@@ -376,6 +381,7 @@ class NormalizedBatch:
     groups: list[TournamentObservation] = record_field(default_factory=list)
     issues: list[ValidationIssue] = record_field(default_factory=list)
     extracted_counts: dict[str, int] = record_field(default_factory=dict)
+    portfolio_coverage: dict[str, dict[str, Any]] = record_field(default_factory=dict)
 
     def collections(self) -> dict[str, list[Entity]]:
         """Return the five normalized grains, including quarantined observations."""
@@ -698,16 +704,28 @@ def _project_printings(
     return result
 
 
-def normalize_acquisition(acquisition: Acquisition, processed_at: datetime) -> NormalizedBatch:
-    """Preserve all source observations and normalize a verified acquisition."""
+def normalize_acquisition(
+    acquisition: Acquisition,
+    processed_at: datetime,
+    *,
+    top64: bool = False,
+    minimized_coverage: dict[str, dict[str, Any]] | None = None,
+) -> NormalizedBatch:
+    """Normalize a verified acquisition, optionally selecting the portfolio cohort in memory."""
+    if minimized_coverage is not None and not top64:
+        raise ValueError("Minimized coverage requires portfolio normalization.")
     _verify_identity(acquisition)
     source = extract_records(acquisition)
+    if top64 and len(source["details"]) > EVENT_LIMIT:
+        raise ValueError("Portfolio normalization exceeds the tournament cap.")
     processing = Processing(
         schema_version=SCHEMA_VERSION,
         normalization_version=NORMALIZATION_VERSION,
         processed_at=processed_at,
     )
     batch = NormalizedBatch(extracted_counts={name: len(rows) for name, rows in source.items()})
+    if top64:
+        batch.extracted_counts.update(standings=0, decklists=0, cards=0)
     listings = {row.value["id"]: row for row in source["listings"]}
     standings = defaultdict(list)
     for row in source["standings"]:
@@ -735,6 +753,8 @@ def normalize_acquisition(acquisition: Acquisition, processed_at: datetime) -> N
                 lineage.snapshot_observation_id,
                 standing_file.snapshot_observation_id,
                 listing_evidence.snapshot_observation_id,
+                *((COHORT_POLICY,) if top64 else ()),
+                *(("portfolio-minimized/1",) if minimized_coverage is not None else ()),
             ),
             tournament_id=tournament_id,
             detail=lineage,
@@ -743,8 +763,49 @@ def normalize_acquisition(acquisition: Acquisition, processed_at: datetime) -> N
         )
         batch.groups.append(group)
         local_standings = standings[identifier]
+        full_count = len(local_standings)
+        if top64:
+            if (
+                acquisition.game != "PTCG"
+                or detail.value.get("format") != "STANDARD"
+                or detail.value.get("isOnline") is not True
+            ):
+                raise ValueError("Portfolio normalization requires online Pokémon TCG Standard.")
+            if minimized_coverage is None:
+                selection = select_top64([record.value for record in local_standings])
+                local_standings = [local_standings[index] for index in selection.positions]
+                selected_counts = {
+                    **selection.counts(),
+                    "placement_collisions": selection.collisions,
+                    "available_top64_decklists": sum(
+                        record.value.get("decklist") is not None for record in local_standings
+                    ),
+                }
+            else:
+                selected_counts = minimized_coverage[identifier]
+                full_count = selected_counts["observed_standings"]
+                if len(local_standings) != selected_counts["qualifying_top64"]:
+                    raise ValueError("Retained standings disagree with minimized coverage.")
+            batch.extracted_counts["standings"] += len(local_standings)
+            coverage = batch.portfolio_coverage[group.id] = {
+                **selected_counts,
+                "standings_sha256": standing_file.sha256,
+            }
+            before_decks = len(batch.decks)
         trow = _Row("tournaments", tournament_id, lineage, processing, batch.issues)
-        tournament = _tournament(detail, listing, group, len(local_standings), trow)
+        if top64:
+            context_fields = {"id", "game", "format", "date", "players", "isOnline"}
+            detail = replace(
+                detail,
+                value={key: detail.value[key] for key in context_fields & detail.value.keys()},
+            )
+            listing = replace(
+                listing,
+                value={key: listing.value[key] for key in context_fields & listing.value.keys()},
+            )
+        tournament = _tournament(
+            detail, listing, group, len(local_standings), trow, full_standing_count=full_count
+        )
         batch.tournaments.append(tournament)
         for record in local_standings:
             sid = record.lineage.snapshot_record_id
@@ -756,21 +817,55 @@ def normalize_acquisition(acquisition: Acquisition, processed_at: datetime) -> N
             )
             row = _Row(
                 "standings",
-                identity("standing", sid),
+                identity("standing", sid, COHORT_POLICY) if top64 else identity("standing", sid),
                 _evidence(record.lineage),
                 processing,
                 batch.issues,
             )
-            standing = _standing(record, tournament, "present" if state == "valid" else state, row)
+            standing = _standing(
+                replace(record, value={}) if top64 else record,
+                tournament,
+                "present" if state == "valid" else state,
+                row,
+            )
             batch.standings.append(standing)
             if node is not None:
+                deck_cards = cards[node.lineage.snapshot_record_id]
+                if top64:
+                    batch.extracted_counts["decklists"] += 1
+                    batch.extracted_counts["cards"] += len(deck_cards)
                 _normalize_deck(
                     node,
-                    cards[node.lineage.snapshot_record_id],
+                    deck_cards,
                     tournament,
                     standing,
                     processing,
                     batch,
                 )
+        if top64:
+            local_decks = batch.decks[before_decks:]
+            coverage.update(
+                reported_participants=tournament.reported_participant_count,
+                eligible_top64_decks=sum(
+                    deck.storage_eligible
+                    and deck.structural_status == "valid"
+                    and deck.quantity_completeness == "complete"
+                    and deck.size_status == "expected"
+                    for deck in local_decks
+                ),
+            )
+            if minimized_coverage is None:
+                coverage.update(
+                    missing_top64_decklists=len(local_standings)
+                    - coverage["available_top64_decklists"],
+                    structurally_valid_top64_decklists=sum(
+                        deck.structural_status == "valid" for deck in local_decks
+                    ),
+                )
+            elif coverage["eligible_top64_decks"] != selected_counts["eligible_top64_decks"]:
+                raise ValueError("Normalized deck eligibility disagrees with minimized coverage.")
+            coverage["ineligible_top64_decklists"] = (
+                coverage["available_top64_decklists"] - coverage["eligible_top64_decks"]
+            )
     batch.source_card_printings = _project_printings(batch.deck_cards, processing, batch.issues)
     return batch
