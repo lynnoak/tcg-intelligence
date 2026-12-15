@@ -1,23 +1,25 @@
 # TCG Intelligence — Card Adoption & Product Intelligence Platform
 
-TCG Intelligence is an independent Pokémon TCG portfolio project for distributors, wholesalers and retailers. The planned dashboard and AI analyst will explain observed card usage and expansion-set adoption. The project is unaffiliated with Pokémon, Limitless TCG or any publisher.
+**Phase 1.3** enables bounded private Portfolio v1 research under an explicit local policy. See the [execution, dashboard and real model guide](docs/private_research.md). Earlier retention and synthetic results below describe their original scope.
+
+TCG Intelligence is an independent Pokémon TCG portfolio project for distributors, wholesalers and retailers. The local synthetic dashboard explains observed card usage and expansion-set adoption. The project is unaffiliated with Pokémon, Limitless TCG or any publisher.
 
 The active scope covers recorded card printings, expansion sets and optional secondary-market prices. Tournament and standing data provide context and provenance. Usage describes observed competitive deck composition. Sales, inventory demand, sealed purchases and consumer market share are outside the evidence. Real H1 database loading remains blocked pending documented retention permission. [Active requirements](docs/business/card_adoption_scope.md) · [Source confirmation](docs/data_sources/card_adoption_sources.md)
 
 ## Status and architecture
 
-The published synthetic Portfolio Dataset v1 cohort is ready for Dashboard development. Real acquisition and persistent ingestion remain gated by the storage decision. The delivery validation includes measured database sizes, six reconciled metrics and exact query and Compass examples. [Portfolio delivery validation](docs/architecture/portfolio_delivery_validation.md)
+The [Dashboard MVP](docs/dashboard.md) reads two separately guarded fictional Portfolio Dataset v1 cohorts. Real acquisition and persistent ingestion remain gated by the storage decision. The delivery validation includes measured database sizes, six reconciled metrics and exact query and Compass examples. [Portfolio delivery validation](docs/architecture/portfolio_delivery_validation.md)
 
 - Bounded real API feasibility checks verified Limitless Play pagination and exact or reviewed padding matches to five English TCGdex sets. The existing real H1 archive supports offline exploratory analysis. [Source confirmation](docs/data_sources/card_adoption_sources.md)
 - Portfolio Dataset v1 freezes 13 complete UTC weeks, samples up to five online Standard tournament candidates per week and retains eligible observations from unique source placements 1–64. Minimized evidence records selection and coverage, original response digests and a verified retained payload hash. The real cohort has not been acquired or ingested. [Sampling and evidence contract](docs/architecture/portfolio_dataset_v1.md)
 - Generic JSON schema discovery and statistical profiling feed typed normalization and data-quality checks. The local MongoDB loader verifies references, publishes coherent observation groups, and supports interrupted-load recovery and idempotent replay. [Architecture](docs/architecture.md)
 - The query interface provides card inclusion, total copies, mean copies per including deck, set penetration, set usage share, and Top-5 concentration. It returns date and identity filters, rankings, weekly or monthly slices, denominators, coverage and provenance. All six metrics were validated against published synthetic data. [Analytics bootstrap](docs/architecture/card_adoption_bootstrap.md)
 
-The milestone is **synthetic data ready for Dashboard, real storage blocked**. Dashboard is next. LLM tool calling, RAG and agent development remain planned. [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md)
+**Phase 1.1** adds Predictive Intelligence alongside Set and Card Intelligence. The [forecasting report](docs/architecture/forecasting.md) compares two baselines with shared Ridge models for next-week penetration and usage share. Last Value won both synthetic development comparisons. **Phase 1.2** completes the focused ML milestone with [set anomaly detection](docs/architecture/anomaly_detection.md), signed growth explanations and a [read-only tool contract](docs/architecture/ai_tool_contracts.md). See the [synthetic walkthrough](docs/dashboard.md). LLM tool calling, RAG and agent development remain planned. [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md)
 
 The engineering foundation is implemented and validated with synthetic data. The following phase history records the broader design that preceded the scope revision. The original 148-KPI catalog and 15-MVP selection remain historical baselines.
 
-Phase 0.2.2a specifies business requirements, KPI definitions and the conceptual warehouse. Dataset A is the existing raw provenance foundation. Dataset B is proposed tournament and standings intelligence. Dataset C is proposed card, deck and market intelligence, linked through shared warehouse dimensions. KPI computation, production acquisition, warehouse tables, dashboards, ML and RAG/Agent tools remain planned. [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md)
+Phase 0.2.2a specifies business requirements, KPI definitions and the conceptual warehouse. Dataset A is the existing raw provenance foundation. Dataset B is proposed tournament and standings intelligence. Dataset C is proposed card, deck and market intelligence, linked through shared warehouse dimensions. Production acquisition, warehouse tables, ML and RAG/Agent tools remain planned. [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md)
 
 The initial stack is Python 3.12, uv, pandas, PyArrow, DuckDB, HTTPX, Beautiful Soup, Pydantic, pytest, Ruff, and JupyterLab. Future technology choices remain open.
 
@@ -78,7 +80,7 @@ uv run --offline python scripts/verify_database.py
 
 This uses an unauthenticated local server at `mongodb://127.0.0.1:27018/`. Keep its named volume during normal development. [Deployment, daily commands, and Compass](docs/architecture/database_deployment.md)
 
-### Synthetic portfolio demo
+### Synthetic portfolio regression fixture
 
 After MongoDB setup, choose a new evidence directory and unused synthetic database name. This exercises mocked acquisition, Top-64 minimization, publication, failure recovery and replay. It requires no live data API calls.
 

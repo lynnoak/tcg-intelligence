@@ -1,14 +1,16 @@
 # Roadmap
 
-**Data Engineering & Analytics Foundation, v0.3.0.** Implementation complete and validated with synthetic data. Real Portfolio Dataset v1 delivery remains pending the storage decision. Dashboard MVP is the next development milestone. [Release notes](../CHANGELOG.md)
+**Data Engineering & Analytics Foundation, v0.3.0.** Implementation complete and validated with synthetic data. Private Portfolio v1 research is enabled under a scoped policy. Phase 1.2 completes the focused ML milestone on synthetic evidence. [Release notes](../CHANGELOG.md)
 
 ## Active product roadmap
 
-1. **Focused card data acquisition.** Confirm Limitless permission and printing semantics, verify exact TCGdex mapping for a few sets, then validate bounded pagination and H2 sampling. Keep existing H1 evidence private.
-2. **Core card and set analytics.** Deliver source-printing inclusion and copies and source-set penetration and share. Add utilization and release-relative metrics as catalog and history evidence become available.
-3. **Business dashboard.** Provide a reproducible cohort explorer, adoption views and coverage disclosures for distributors, wholesalers and retailers.
-4. **AI Analyst Agent.** Use approved deterministic metric tools and retrieval over definitions and methodology. Consider a small applied ML experiment only where there is sufficient history and a useful evaluation baseline.
-5. **Evaluation and portfolio release.** Validate metric correctness, evidence, reproducibility, and publication permissions. Use synthetic evidence for public demos while real use remains unresolved.
+1. **Foundation delivered.** Preserve Portfolio v1 bounds, retention controls, separate H1 archive and six adoption metrics. The other four adoption metrics remain deferred pending independent evidence.
+2. **Phase 1.0 delivered.** [Set and Card Intelligence](dashboard.md), reproducible synthetic cohort, causal weekly interface and deterministic Top-5 printing contributions to set usage-share change.
+3. **Phase 1.1 delivered.** [Synthetic one-week forecasting](architecture/forecasting.md) compares shared Ridge with two baselines on fiction-2. Predictive Intelligence displays independently selected methods and held-out results.
+4. **Phase 1.2 delivered.** [Set anomaly detection](architecture/anomaly_detection.md) compares historical median/MAD with a shared Isolation Forest. Both approved ML tasks are complete.
+5. **Phase 1.3 and 1.3.1.** [Private validation, catalog enrichment and retrospective ML evaluation](private_research.md). Keep results local and review code for GitHub synchronization.
+6. **Next, Phase 2 LLM Tool Calling.** Implement and evaluate bounded read-only adapters against the [analytical contracts](architecture/ai_tool_contracts.md) after approval.
+7. **Later, AI Analyst and release evaluation.** Review deterministic tools, retrieval over methodology, permissions, evidence quality and reproducibility before publication.
 
 The phase records below preserve the original foundation scope and historical planning. Prioritize the active roadmap for new implementation.
 
@@ -31,7 +33,7 @@ The phase records below preserve the original foundation scope and historical pl
 - **0.2.4** Deterministic Card Matching and Focused Acquisition Client. Complete. Scoped padding verified for five English sets. Historical planning and read-only clients tested offline. Persistent H2 collection awaits the applicable storage decision. [Design and commands](architecture/focused_card_acquisition.md)
 - **0.2.5** Focused Data Acquisition and Analytics Bootstrap. Six source-based adoption metrics validated with published synthetic observations. Portfolio Dataset v1 supersedes H2-mini. Bounded validation and real persistent ingestion remain separate steps. [Bootstrap](architecture/card_adoption_bootstrap.md) · [Portfolio Dataset v1](architecture/portfolio_dataset_v1.md)
 - **Portfolio ingestion integration.** Minimized evidence, publication, failure recovery and replay verified with a guarded synthetic cohort. The six adoption metrics are ready for synthetic dashboard development. Authorized real acquisition and ingestion remain gated by storage conditions. [Portfolio workflow](architecture/portfolio_dataset_v1.md#commands-and-gates)
-- **Portfolio delivery validation.** Synthetic data ready for Dashboard. Real storage blocked. H1 compatibility, six KPI denominators, weekly and monthly output, and database isolation verified. [Measured status and Compass guide](architecture/portfolio_delivery_validation.md)
+- **Portfolio delivery validation.** Synthetic data ready for Dashboard. Real storage was blocked at this earlier checkpoint. H1 compatibility, six KPI denominators, weekly and monthly output, and database isolation verified. [Measured status and Compass guide](architecture/portfolio_delivery_validation.md)
 - **0.2.6** Card Catalog, Set Metadata and Pricing Source Investigation. Planned.
 
 ## Phase 1 — Data Foundation and Data Warehouse

@@ -122,9 +122,11 @@ def test_verified_reuse(settings: Settings, monkeypatch: pytest.MonkeyPatch) -> 
     assert _stages(rejected)["registry"] == "succeeded"
 
 
-def test_retention_blocks_database_even_on_apply(
+def test_h1_stays_blocked_even_in_local_portfolio_research(
     settings: Settings, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    settings = settings.model_copy(update={"data_use_policy": "real_local_research"})
+
     def unexpected(_: Settings) -> None:
         pytest.fail("A retention-blocked execution tried to contact MongoDB.")
 

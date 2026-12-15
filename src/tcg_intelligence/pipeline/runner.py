@@ -434,7 +434,10 @@ def run_pipeline(inputs: Inputs, settings: Settings) -> Manifest:
         )
     if inputs.mode == "authorized-ingestion":
         execution.mark(
-            "access", "blocked", limitless_retention_block(), {"decision": "retention_unverified"}
+            "access",
+            "blocked",
+            limitless_retention_block(settings.data_use_policy),
+            {"decision": "retention_unverified"},
         )
     else:
         execution.mark(

@@ -42,3 +42,20 @@ Independent Python references and hand counts agree with the production results.
 ## Active acquisition scope
 
 Portfolio Dataset v1 supersedes the earlier H2-mini plan. It uses thirteen complete UTC weeks, at most five candidates per week and explicit unique Top-64 placements. Phase 0.2.5 made no live data API calls and acquired no H2 records. Keep the synthetic results as historical validation of the six formulas. [Portfolio configuration, commands and storage gate](portfolio_dataset_v1.md)
+
+## Top-5 growth contributors
+
+Use one untruncated adoption snapshot for a named cohort. Supply two ordered ISO period starts within its weekly or calendar-month buckets. The query inherits game, format, mode, scheduled dates, observation cutoff and portfolio verification. Result filters never change the sample.
+
+```python
+from tcg_intelligence.metrics.intelligence import explain_set_growth
+from tcg_intelligence.pipeline.dashboard_demo import START, END, load_snapshot
+
+# Within the verified database context, using the verified synthetic batch.
+snapshot = load_snapshot(main_db, batch, "week", START, END)
+result = explain_set_growth(snapshot, "F06", "2026-03-02", "2026-03-09")
+```
+
+For each exact printing in either period, aggregate duplicate quantities and subtract its previous fraction of all known-set copies from its current fraction. Multiply by 100 for percentage points. Treat an absent printing as zero only if both C2-001 denominators are positive. Otherwise return undefined with null change and residual. Rank by absolute cross-product difference, then exact collector string ascending. Retain up to five signed terms. Other Cards equals the C2-001 change less their sum, including any set-attributed copies without collector identity. The bounded selection reuses in-memory counts without storing a contribution table.
+
+This arithmetic explains observed share movement without causal inference. ADOPT-02 measures concentration within one set in one period. Overlapping deck memberships prevent additive decomposition of penetration.

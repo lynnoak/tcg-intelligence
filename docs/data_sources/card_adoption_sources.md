@@ -1,5 +1,7 @@
 # Focused card data source confirmation
 
+**Phase 1.3** enables bounded private Portfolio v1 research under an explicit local policy. See the [execution, dashboard and real model guide](../private_research.md). Earlier retention and synthetic results below describe their original scope.
+
 The scope review on 13 December 2026 used official public pages and existing [H1 profiling evidence](limitless_data_quality.md). Phase 0.2.3 added a bounded live feasibility check documented below. H1 covers ten events, with 446/446 online and 0/33 in-person standings carrying usable lists. All 446 available H1 lists passed the applicable 60-card quantity check. Completion was unverified, and 11,325 entries yielded 525 source printing keys.
 
 ## Limitless capabilities
@@ -94,10 +96,10 @@ All 11 requests used `https://api.tcgdex.net/v2/en`. The requests were `/sets`, 
 | TCGdex catalog enrichment | **CONDITIONAL GO.** The five set mappings and metadata are usable for scoped enrichment. Validate authority, completeness and release semantics before utilization or release-relative analytics. |
 | Deterministic identifier matching | **CONDITIONAL GO.** Safe for verified exact matches. The 54.63% yield is insufficient for blanket printing enrichment. |
 | Optional price integration | **UNRESOLVED.** Fields exist on five targeted cards. Variant attribution, historical comparability and reuse need separate verification. |
-| Real-data retention and storage | **UNRESOLVED.** The existing persistent real-data MongoDB gate remains closed. |
+| Real-data retention and storage | **UNRESOLVED.** Earlier decision superseded for minimized private Portfolio v1 only. |
 
 Keep Limitless source-printing and set-code analytics independent of catalog joins. The smallest next implementation is an offline, set-scoped verification of a few padding candidates with collision and inventory checks, using documented examples or synthetic tests. Keep mismatches explicit and keep pricing outside the core pipeline.
 
 Phase 0.2.4 subsequently verified 93 padding matches across the five reviewed sets. The exact-only result above remains the original Phase 0.2.3 baseline. [Reviewed matching rules and focused acquisition client](../architecture/focused_card_acquisition.md)
 
-The Portfolio Dataset v1 delivery preflight stopped before real acquisition because private persistent storage remains unresolved. H1 matching results remain historical evidence. Portfolio-specific catalog coverage remains unmeasured. [Delivery and retention status](../architecture/portfolio_delivery_validation.md)
+The Portfolio Dataset v1 delivery preflight stopped before real acquisition because private persistent storage remains unresolved. H1 matching results remain historical evidence. Current coverage is in the private catalog report. [Delivery and retention status](../architecture/portfolio_delivery_validation.md)

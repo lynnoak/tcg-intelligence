@@ -80,6 +80,8 @@ def acquire_portfolio(
     acquisition_id: str,
     acquired_at: datetime,
     pages: int,
+    summary: dict | None = None,
+    labels: dict | None = None,
 ) -> tuple[Manifest, str | None]:
     """Discover once, minimize completed events, and retain an auditable completion decision."""
     if (
@@ -98,6 +100,8 @@ def acquire_portfolio(
         plan.advance(api, pages=pages)
     except SourceReadError as error:
         stop = str(error)
+    if summary is not None:
+        summary.update(plan.weekly_summary())
     listing_hashes = [
         attempt.response_sha256
         for attempt in api.budget.attempts
@@ -135,6 +139,20 @@ def acquire_portfolio(
                                 standings_sha256=standings_hash,
                             )
                         )
+                        if labels is not None:
+                            for standing in events[-1].standings:
+                                if standing.deck_state != "eligible":
+                                    continue
+                                deck = standings[standing.source_offset]["decklist"]
+                                for category in deck.values():
+                                    for card in category:
+                                        if all(
+                                            isinstance(card.get(k), str) and card[k].strip()
+                                            for k in ("set", "number", "name")
+                                        ):
+                                            labels.setdefault(
+                                                (card["set"], card["number"]), set()
+                                            ).add(card["name"])
                         outcome = "observed"
                     else:
                         outcome = "in_person" if detail.get("isOnline") is False else "unknown_mode"

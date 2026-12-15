@@ -1,11 +1,12 @@
-"""Current real Limitless database-retention decision."""
+"""Internal scope decision, independent of provider rights."""
 
-LIMITLESS_RETENTION_BLOCK = (
-    "Local database retention of Limitless records has not been verified. "
-    "Use the isolated synthetic integration workflow for live writes."
-)
+RESEARCH = "real_local_research"
 
 
-def limitless_retention_block() -> str:
-    """Return the existing fail-closed decision for real Limitless MongoDB writes."""
-    return LIMITLESS_RETENTION_BLOCK
+def limitless_retention_block(policy: str = "synthetic", *, portfolio: bool = False) -> str | None:
+    """Only minimized Portfolio v1 can use the private research exception."""
+    if policy == RESEARCH and portfolio:
+        return None
+    if policy in ("real_public", "real_commercial"):
+        return "Public and commercial processing are disabled."
+    return "Real writes require explicit local research policy and minimized Portfolio v1 evidence."

@@ -220,7 +220,9 @@ class TCGdex:
 
     def set(self, set_id: str) -> Record:
         """Read a mapped set and its card inventory."""
-        return _object(self.budget.get("TCGdex", "set", f"{TCGDEX}/sets/{_segment(set_id)}"))
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}(?:\.[0-9][a-z]?)?", set_id):
+            raise ValueError("Invalid catalog set identifier.")
+        return _object(self.budget.get("TCGdex", "set", f"{TCGDEX}/sets/{set_id}"))
 
     def card(self, card_id: str) -> Record:
         """Read an individual card when extra verification is necessary."""

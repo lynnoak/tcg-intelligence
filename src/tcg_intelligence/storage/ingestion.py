@@ -495,7 +495,9 @@ def _project(database: MongoDatabase, artifact: ArtifactBatch, now: datetime) ->
     return changes
 
 
-def load_batch(database: MongoDatabase, artifact: ArtifactBatch) -> Document:
+def load_batch(
+    database: MongoDatabase, artifact: ArtifactBatch, *, max_allocated_bytes: int | None = None
+) -> Document:
     """Load a verified, authorized batch and publish after exact read-back."""
     if artifact.excluded:
         raise DatabaseCheckError(
@@ -574,6 +576,11 @@ def load_batch(database: MongoDatabase, artifact: ArtifactBatch) -> Document:
                 {"ingestion_batch_id": artifact.batch_id, "verification_status": "staged"},
                 {"$set": {"verification_status": "verified", "updated_at": now}},
             )
+            if (
+                max_allocated_bytes is not None
+                and database.command("dbStats")["totalSize"] > max_allocated_bytes
+            ):
+                raise DatabaseCheckError("Database allocation exceeds publication budget.")
             # The batch status is the sole publication gate on the standalone server.
             runs.update_one(
                 identifier, {"$set": {"status": "succeeded", "completed_at": datetime.now(UTC)}}

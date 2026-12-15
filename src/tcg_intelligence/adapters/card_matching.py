@@ -73,7 +73,11 @@ def _padding_key(value: str) -> str | None:
 
 
 def match_printings(
-    source: list[Printing], mapping: SetMapping, catalog: Record
+    source: list[Printing],
+    mapping: SetMapping,
+    catalog: Record,
+    *,
+    reviewed_inventory: bool = False,
 ) -> list[Enrichment]:
     """Match exact strings, then apply only reviewed unpadded-to-three-digit rules."""
     if (catalog.get("id"), catalog.get("name")) != (mapping.catalog_id, mapping.name):
@@ -108,7 +112,7 @@ def match_printings(
         candidates = exact[number]
         status: MatchStatus = "exact" if candidates else "unmatched"
         if not candidates and (
-            MAPPINGS.get(mapping.code) == mapping
+            (MAPPINGS.get(mapping.code) == mapping or reviewed_inventory)
             and key is not None
             and key == number
             and len(number) < 3
@@ -132,7 +136,7 @@ def match_printings(
         if chosen is not None:
             labels = set(printing.names)
             if (labels and labels != {chosen["name"]}) or (
-                status == "numeric-padding" and not labels
+                status == "numeric-padding" and not labels and not reviewed_inventory
             ):
                 status = "conflicting" if labels else "unmatched"
                 chosen = None

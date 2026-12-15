@@ -2,6 +2,10 @@
 
 ## Active card adoption architecture
 
+The [local Streamlit dashboard](dashboard.md) supports separate fiction-1 and fiction-2 cohorts. Mock HTTP observations pass through the existing minimizer, normalization, verified ingestion and publication. The shared adoption snapshot groups selected observations once per requested interval and retains aggregate counters in memory. KPI rows, signed printing contributions and weekly JSON features reuse these counters. Plotly renders the two descriptive pages. No player data or new derived collections are required.
+
+The [focused ML contract](architecture/set_level_machine_learning.md) covers one-week set adoption forecasting and set anomaly detection. Top-5 growth contributions are deterministic. An explicit offline [forecasting build](architecture/forecasting.md) consumes fiction-2 weekly features. Predictive Intelligence checks local JSON hashes and displays forecasts and evaluation without fitting models. The [anomaly build](architecture/anomaly_detection.md) reads frozen fiction-2 weekly observations, attaches signed growth contributions from the verified published cohort and writes separate local JSON artifacts. [Future tool contracts](architecture/ai_tool_contracts.md) describe read-only integration. AI Analyst remains deferred.
+
 The minimized Portfolio Dataset v1 workflow has verified synthetic publication and analytics. Its Dashboard-facing interface uses published snapshots and explicit cohort coverage. [Measured delivery status](architecture/portfolio_delivery_validation.md)
 
 Reuse the verified acquisition archive, normalized deck, deck-card and source-printing entities, MongoDB ingestion and published observation selector. Tournament and standing records supply cohort context and provenance. Analytical projections omit player name, identifier and country. Retain the source namespace internally and expose recorded printing identity as game, set code and string collector number within that namespace.

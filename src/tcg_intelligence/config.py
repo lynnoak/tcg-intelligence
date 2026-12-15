@@ -2,6 +2,7 @@
 
 import re
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr, ValidationInfo, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -21,6 +22,9 @@ class Settings(BaseSettings):
     sample_data_dir: Path = Path("data/sample")
     http_timeout: float = Field(default=30.0, gt=0)
     http_user_agent: str = "tcg-intelligence/0.1 (research; contact pending)"
+    data_use_policy: Literal[
+        "synthetic", "real_local_research", "real_public", "real_commercial"
+    ] = "synthetic"
     logging_level: str = "INFO"
     mongodb_uri: SecretStr = Field(
         default=SecretStr("mongodb://127.0.0.1:27018/"), validation_alias="MONGODB_URI"

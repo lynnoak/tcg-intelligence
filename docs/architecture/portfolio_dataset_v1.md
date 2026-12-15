@@ -1,5 +1,7 @@
 # Portfolio Dataset v1
 
+**Phase 1.3** enables bounded private Portfolio v1 research under an explicit local policy. See the [execution, dashboard and real model guide](../private_research.md). Earlier retention and synthetic results below describe their original scope.
+
 The portfolio uses the existing dedicated local Docker MongoDB, offline artifacts, and the published observation model. The first demonstration covers data engineering, adoption analytics, dashboard functionality and later deterministic LLM tool calling, RAG and agent evaluation. Atlas, automated recurring collection, wider historical acquisition, prices, player and match analysis, organizer analytics, and full legality validation are deferred. Synthetic demonstration data stays separate from real observations.
 
 ## Frozen scope
@@ -52,11 +54,11 @@ Choose the exact end Monday at execution. The example uses 7 December 2026 and p
 uv run --offline python scripts/plan_card_acquisition.py --live --portfolio-v1 2026-12-07 --max-pages 45 --request-budget 200 --observe
 ```
 
-The integrated command uses one discovery pass, a shared 200-attempt ceiling, and the same minimized archive for normalization and read-back. Authorized dry-run checks a named existing archive or prints a dated plan offline. Apply checks the existing retention decision before any API access, archive creation or database contact. Both authorized examples currently exit 3. After a permitted acquisition, repeating apply with the same completed evidence directory replays ingestion without calling the API. Partial acquisitions remain unpublishable.
+The integrated command uses one discovery pass, a shared 200-attempt ceiling, and the same minimized archive for normalization and read-back. Authorized dry-run checks a named existing archive or prints a dated plan offline. Apply checks the existing retention decision before any API access, archive creation or database contact. An explicit local policy is required for real writes. After a permitted acquisition, repeating apply with the same completed evidence directory replays ingestion without calling the API. Partial acquisitions remain unpublishable.
 
 ```powershell
-uv run --offline python scripts/run_portfolio_ingestion.py --mode authorized --target tcg_intelligence --evidence-dir data/processed/portfolio/portfolio-v1 --end 2026-12-07 --request-budget 200 --dry-run
-uv run --offline python scripts/run_portfolio_ingestion.py --mode authorized --target tcg_intelligence --evidence-dir data/processed/portfolio/portfolio-v1 --end 2026-12-07 --request-budget 200 --apply
+uv run --offline python scripts/run_portfolio_ingestion.py --mode authorized --policy real_local_research --target tcg_intelligence --evidence-dir data/processed/portfolio/portfolio-v1 --end 2026-12-07 --request-budget 200 --dry-run
+uv run --offline python scripts/run_portfolio_ingestion.py --mode authorized --policy real_local_research --target tcg_intelligence --evidence-dir data/processed/portfolio/portfolio-v1 --end 2026-12-07 --request-budget 200 --apply
 ```
 
 For a synthetic run, choose a new evidence directory and unused guarded synthetic database name. The six mock HTTP attempts are local. The command forces a failure before publication, checks visibility, retries, verifies the batch and replays it. An explicit portfolio query can subsequently read the published fixture.
@@ -72,8 +74,8 @@ The existing archive-based ingestion CLI continues to verify H1. Its apply opera
 uv run --offline python scripts/load_normalized_data.py --run-id 20261210T142049Z-f8e714e7 --normalization-id 20261211T141902Z-9fb76d59 --dry-run
 ```
 
-Keep permitted temporary analysis, private storage and public aggregate publication separate. Never publish raw real API datasets. Dashboard development can use the published synthetic portfolio cohort and the six validated metrics while the real storage decision remains open.
+Keep permitted temporary analysis, private storage and public aggregate publication separate. Never publish raw real API datasets. Dashboard development can use the published synthetic portfolio cohort and the six validated metrics independently of private research.
 
 The retained validation database is `tcg_intelligence_ingestion_test_8c25b4ec`. The two synthetic events supplied 75 standings, of which 65 qualified. Three supplied lists yielded two eligible decks. The interrupted batch had zero selectable groups, and replay inserted zero records. The verified minimized evidence is under `data/processed/portfolio/final-verified-0064/`, which is Git-ignored.
 
-The real delivery preflight halted at the storage decision. The [measured validation and Compass guide](portfolio_delivery_validation.md) records H1 compatibility, current local storage and the synthetic Dashboard handoff.
+The earlier real delivery preflight halted at the storage decision. The [measured validation and Compass guide](portfolio_delivery_validation.md) records H1 compatibility, current local storage and the synthetic Dashboard handoff.

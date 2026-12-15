@@ -264,7 +264,7 @@ def _row(metric: str, counts: _Counts, code: str, number: str | None) -> Documen
     }
 
 
-def query_adoption(
+def adoption_snapshot(
     database: MongoDatabase,
     query: AdoptionQuery,
     *,
@@ -272,12 +272,13 @@ def query_adoption(
     acquisition_id: str | None = None,
     portfolio_coverage: dict[str, Document] | None = None,
 ) -> Document:
-    """Calculate adoption for one selected published group per event and UTC time slice."""
+    """Collect unranked counts before applying entity filters or result limits."""
     if portfolio_coverage is not None and not acquisition_id:
         raise ValueError("Portfolio analytics require a named portfolio acquisition.")
     windows = _windows(query)
     buckets = {start: _Counts() for start in windows}
     evidence = defaultdict(list)
+    availability = defaultdict(list)
     coverage_by_period: dict[date, Counter[str]] = defaultdict(Counter)
     selector = {"acquisition_id": acquisition_id} if acquisition_id else {}
     if portfolio_coverage is not None:
@@ -320,6 +321,10 @@ def query_adoption(
             coverage_by_period[start]["events_with_reported_participants"] += (
                 scoped.get("reported_participants") is not None
             )
+        observed = group.get("observed_at")
+        availability[start].append(
+            observed if not observed or observed.tzinfo else observed.replace(tzinfo=UTC)
+        )
         evidence[start].append(
             {
                 "observation_group_id": group["_id"],
@@ -328,34 +333,8 @@ def query_adoption(
             }
         )
 
-    printing = query.metric in CARD_METRICS
-    keys = set()
-    for counts in buckets.values():
-        if printing:
-            keys.update(counts.printing_copies)
-        else:
-            keys.update((code, None) for code in counts.set_copies)
-    if query.set_code and (not printing or query.collector_number is not None):
-        keys.add((query.set_code, query.collector_number))
-    keys = {
-        key
-        for key in keys
-        if (
-            (query.set_code is None or key[0] == query.set_code)
-            and (query.collector_number is None or key[1] == query.collector_number)
-        )
-    }
     periods = []
     for start, counts in buckets.items():
-        rows = [_row(query.metric, counts, *key) for key in keys]
-        rows.sort(
-            key=lambda row: (
-                row["value"] is None,
-                -(row["value"] or 0),
-                row["set_code"],
-                row["collector_number"] or "",
-            )
-        )
         periods.append(
             {
                 "start": start.isoformat(),
@@ -367,7 +346,10 @@ def query_adoption(
                     else {}
                 ),
                 "evidence": evidence[start],
-                "results": rows[: query.top],
+                "counts": counts,
+                "available_at": max(availability[start])
+                if availability[start] and all(availability[start])
+                else None,
             }
         )
     return {
@@ -390,3 +372,53 @@ def query_adoption(
             "Deck and attribution coverage may differ across event modes and periods.",
         ],
     }
+
+
+def query_adoption(
+    database: MongoDatabase,
+    query: AdoptionQuery,
+    *,
+    as_of: datetime | None = None,
+    acquisition_id: str | None = None,
+    portfolio_coverage: dict[str, Document] | None = None,
+) -> Document:
+    """Calculate adoption for one selected published group per event and UTC time slice."""
+    snapshot = adoption_snapshot(
+        database,
+        query,
+        as_of=as_of,
+        acquisition_id=acquisition_id,
+        portfolio_coverage=portfolio_coverage,
+    )
+    printing = query.metric in CARD_METRICS
+    keys = set()
+    for period in snapshot["periods"]:
+        counts = period["counts"]
+        if printing:
+            keys.update(counts.printing_copies)
+        else:
+            keys.update((code, None) for code in counts.set_copies)
+    if query.set_code and (not printing or query.collector_number is not None):
+        keys.add((query.set_code, query.collector_number))
+    keys = {
+        key
+        for key in keys
+        if (
+            (query.set_code is None or key[0] == query.set_code)
+            and (query.collector_number is None or key[1] == query.collector_number)
+        )
+    }
+    for period in snapshot["periods"]:
+        period.pop("available_at")
+        counts = period.pop("counts")
+        rows = [_row(query.metric, counts, *key) for key in keys]
+        rows.sort(
+            key=lambda row: (
+                row["value"] is None,
+                -(row["value"] or 0),
+                row["set_code"],
+                row["collector_number"] or "",
+            )
+        )
+        period["results"] = rows[: query.top]
+    return snapshot
