@@ -1,0 +1,255 @@
+{
+  "version": "3.0",
+  "internal": "2.0",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "query_set_adoption",
+        "description": "Set adoption. Penetration counts decks, usage share counts copies. Omit set_code to rank sets.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "window": {
+              "description": "Monday YYYY-MM-DD for one week, latest_week, or YYYY-MM-DD/YYYY-MM-DD with exclusive end.",
+              "title": "Window",
+              "type": "string"
+            },
+            "set_code": {
+              "title": "Set Code",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "type": "string"
+            },
+            "series": {
+              "description": "Only for a time series. Omit for a single total or ranking.",
+              "title": "Series",
+              "enum": [
+                "week",
+                "month"
+              ],
+              "type": "string"
+            },
+            "top": {
+              "description": "Only for ranking. Omit otherwise. minimum=1 maximum=20",
+              "title": "Top",
+              "maximum": 20,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "metric": {
+              "enum": [
+                "penetration_rate",
+                "usage_share",
+                "top5_concentration"
+              ],
+              "title": "Metric",
+              "type": "string"
+            }
+          },
+          "required": [
+            "window",
+            "metric"
+          ],
+          "title": "SetWindow",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "query_card_adoption",
+        "description": "Played printing inclusion or copies. For ranking omit collector_number and optionally filter set_code.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "window": {
+              "description": "Monday YYYY-MM-DD for one week, latest_week, or YYYY-MM-DD/YYYY-MM-DD with exclusive end.",
+              "title": "Window",
+              "type": "string"
+            },
+            "set_code": {
+              "title": "Set Code",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "type": "string"
+            },
+            "series": {
+              "description": "Only for a time series. Omit for a single total or ranking.",
+              "title": "Series",
+              "enum": [
+                "week",
+                "month"
+              ],
+              "type": "string"
+            },
+            "top": {
+              "description": "Only for ranking. Omit otherwise. minimum=1 maximum=20",
+              "title": "Top",
+              "maximum": 20,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "metric": {
+              "enum": [
+                "inclusion_rate",
+                "total_copies",
+                "mean_copies_per_including_deck"
+              ],
+              "title": "Metric",
+              "type": "string"
+            },
+            "collector_number": {
+              "description": "Exact printing string. Omit when ranking.",
+              "title": "Collector Number",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "window",
+            "metric"
+          ],
+          "title": "CardWindow",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "explain_set_growth",
+        "description": "Decompose usage share change by printing between two period starts.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "set_code": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "title": "Set Code",
+              "type": "string"
+            },
+            "previous": {
+              "title": "Previous",
+              "type": "string"
+            },
+            "current": {
+              "title": "Current",
+              "type": "string"
+            },
+            "period": {
+              "default": "week",
+              "enum": [
+                "week",
+                "month"
+              ],
+              "title": "Period",
+              "type": "string",
+              "description": "default=week"
+            }
+          },
+          "required": [
+            "set_code",
+            "previous",
+            "current"
+          ],
+          "title": "GrowthRequest",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_set_forecast",
+        "description": "Look up a frozen one-week forecast by target Monday.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "set_code": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "title": "Set Code",
+              "type": "string"
+            },
+            "metric": {
+              "enum": [
+                "penetration_rate",
+                "usage_share"
+              ],
+              "title": "Metric",
+              "type": "string"
+            },
+            "target_week": {
+              "title": "Target Week",
+              "type": "string"
+            }
+          },
+          "required": [
+            "set_code",
+            "metric",
+            "target_week"
+          ],
+          "title": "ForecastRequest",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_set_anomalies",
+        "description": "Inspect set anomaly assessment and metric reference for a Monday.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "set_code": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "title": "Set Code",
+              "type": "string"
+            },
+            "metric": {
+              "enum": [
+                "penetration_rate",
+                "usage_share",
+                "top5_concentration"
+              ],
+              "title": "Metric",
+              "type": "string"
+            },
+            "week": {
+              "title": "Week",
+              "type": "string"
+            },
+            "method": {
+              "default": "Median / MAD",
+              "enum": [
+                "Median / MAD",
+                "Isolation Forest"
+              ],
+              "title": "Method",
+              "type": "string",
+              "description": "default=Median / MAD"
+            }
+          },
+          "required": [
+            "set_code",
+            "metric",
+            "week"
+          ],
+          "title": "AnomalyRequest",
+          "type": "object"
+        }
+      }
+    }
+  ]
+}

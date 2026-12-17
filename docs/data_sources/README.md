@@ -16,9 +16,5 @@ Confirmed access covers anonymous documented Play calls tested for the recent
 Historical pagination, event completion and wider championship coverage
 remain unverified. The main Limitless results database is a separate
 collection. Long-term retention and redistribution rights remain unresolved.
-The [acquisition strategy](../architecture/acquisition_extension_strategy.md)
-defines the up-to-300-entry pilot and conditional historical expansion. Card
-catalogs and market prices remain external dependencies awaiting source review.
-## Focused card adoption sources
 
-Use the [focused source confirmation](card_adoption_sources.md) for active catalog, decklist and optional price decisions.
+See [focused acquisition](../architecture/focused_card_acquisition.md) and [source restrictions](card_adoption_sources.md) for catalog attribution and permissions. Prices remain outside the demonstration.

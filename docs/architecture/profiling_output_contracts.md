@@ -2,9 +2,9 @@
 
 These are proposed v1 offline outputs. Preserve original acquisitions unchanged. Use UTF-8 JSON Lines for row-oriented artifacts and UTF-8 JSON for the run manifest. CSV may be a derived presentation export, with nested paths, counts and null semantics owned by JSON. An artifact with no eligible rows is explicitly empty and recorded in the manifest. Failed runs surface an error state and do not masquerade as complete reports.
 
-Phase 0.2.2b.1 provides versioned in-memory payloads for the schema and missingness rows. The caller supplies record boundaries. Provider lineage, run envelopes, file writers and other artifacts described here remain planned. Partial results suppress opportunities, absent counts, rates and blocked-branch diagnostics. [Implemented payloads and limits](schema_discovery_implementation.md)
+Phase 0.2.2b.1 provides versioned in-memory payloads for the schema and missingness rows. The caller supplies record boundaries. Provider lineage, run envelopes, file writers and other artifacts described here remain planned. Partial results suppress opportunities, absent counts, rates and blocked-branch diagnostics. [Implemented payloads and limits](data_profiling_design.md)
 
-Phase 0.2.2b.2 implements in-memory field statistics, candidate key, relationship and join coverage payloads under `statistical-profiling/1.0`. Field and native-type statistics are grouped by path. A relationship includes both sides' key evidence and embeds join coverage when both indexes are exact. Callers supply collection labels and scope. JSONL envelopes, persisted artifacts, entity lineage, quality issue output and KPI gap output are future work. [Implemented statistical contracts](statistical_profiling_implementation.md)
+Phase 0.2.2b.2 implements in-memory field statistics, candidate key, relationship and join coverage payloads under `statistical-profiling/1.0`. Field and native-type statistics are grouped by path. A relationship includes both sides' key evidence and embeds join coverage when both indexes are exact. Callers supply collection labels and scope. JSONL envelopes, persisted artifacts, entity lineage, quality issue output and KPI gap output are future work. [Implemented statistical contracts](data_profiling_design.md)
 
 ## Common envelope and lineage
 
@@ -43,4 +43,3 @@ For joins, matched left coverage is matched usable left rows / usable left rows.
 In cross-run profiling, prefer an explicit cohort choice between raw observations and an as-of logical snapshot view. Cache/replay lineage and equal file hashes identify repeated evidence, but equal hashes alone cannot identify the same business fact across different parents or providers. Preserve conflicting versions and count duplicates within declared grain. Do not equate any source-issued identifier with a globally unique identifier.
 
 [Design and implementation phases](data_profiling_design.md) · [Business quality guardrails](../business/data_quality_guardrails.md)
-

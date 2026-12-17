@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0rc1 - Portfolio release candidate
+
+Adds synthetic AI Analyst, shared entity resolution, bounded analytical tools and local knowledge retrieval. See the [evaluation](docs/llm/model_evaluation.md) for grounding limitations.
+
 ## v0.3.0 — Data Engineering & Analytics Foundation
 
 - Retains the generic JSON schema discovery, statistical profiling, and relationship validation foundation from v0.2.0.

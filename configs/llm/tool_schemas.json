@@ -1,0 +1,756 @@
+{
+  "query_set_adoption": {
+    "version": "1.0",
+    "tool": {
+      "type": "function",
+      "function": {
+        "name": "query_set_adoption",
+        "description": "Set penetration C2-002 or set usage share C2-001 in percent.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "set_code": {
+              "enum": [
+                "NOVA",
+                "ÉON"
+              ],
+              "title": "Set Code",
+              "type": "string"
+            },
+            "start": {
+              "default": "2026-01-12",
+              "enum": [
+                "2026-01-05",
+                "2026-01-12",
+                "2026-01-19"
+              ],
+              "title": "Start",
+              "type": "string",
+              "description": "default=2026-01-12"
+            },
+            "end": {
+              "default": "2026-01-19",
+              "enum": [
+                "2026-01-12",
+                "2026-01-19",
+                "2026-01-26"
+              ],
+              "title": "End",
+              "type": "string",
+              "description": "default=2026-01-19"
+            },
+            "period": {
+              "default": "week",
+              "enum": [
+                "week",
+                "total"
+              ],
+              "title": "Period",
+              "type": "string",
+              "description": "default=week"
+            },
+            "metric": {
+              "enum": [
+                "C2-002",
+                "C2-001"
+              ],
+              "title": "Metric",
+              "type": "string"
+            }
+          },
+          "required": [
+            "set_code",
+            "metric"
+          ],
+          "title": "SetQuery",
+          "type": "object"
+        }
+      }
+    },
+    "input": {
+      "additionalProperties": false,
+      "properties": {
+        "set_code": {
+          "enum": [
+            "NOVA",
+            "ÉON"
+          ],
+          "title": "Set Code",
+          "type": "string"
+        },
+        "start": {
+          "default": "2026-01-12",
+          "enum": [
+            "2026-01-05",
+            "2026-01-12",
+            "2026-01-19"
+          ],
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "default": "2026-01-19",
+          "enum": [
+            "2026-01-12",
+            "2026-01-19",
+            "2026-01-26"
+          ],
+          "title": "End",
+          "type": "string"
+        },
+        "period": {
+          "default": "week",
+          "enum": [
+            "week",
+            "total"
+          ],
+          "title": "Period",
+          "type": "string"
+        },
+        "metric": {
+          "enum": [
+            "C2-002",
+            "C2-001"
+          ],
+          "title": "Metric",
+          "type": "string"
+        }
+      },
+      "required": [
+        "set_code",
+        "metric"
+      ],
+      "title": "SetQuery",
+      "type": "object"
+    },
+    "output": {
+      "$defs": {
+        "Row": {
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "enum": [
+                "2026-01-05",
+                "2026-01-12",
+                "2026-01-19"
+              ],
+              "title": "Start",
+              "type": "string"
+            },
+            "collector_number": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "007",
+                    "012",
+                    "001"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Collector Number"
+            },
+            "numerator": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Numerator"
+            },
+            "denominator": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Denominator"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Value"
+            },
+            "status": {
+              "enum": [
+                "available",
+                "missing"
+              ],
+              "title": "Status",
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "collector_number",
+            "numerator",
+            "denominator",
+            "value",
+            "status"
+          ],
+          "title": "Row",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "set_code": {
+          "enum": [
+            "NOVA",
+            "ÉON"
+          ],
+          "title": "Set Code",
+          "type": "string"
+        },
+        "metric": {
+          "enum": [
+            "C1-001",
+            "C1-002",
+            "C2-001",
+            "C2-002"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "percent",
+            "copies"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/Row"
+          },
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source",
+        "set_code",
+        "metric",
+        "unit",
+        "rows"
+      ],
+      "title": "Adoption",
+      "type": "object"
+    }
+  },
+  "query_card_adoption": {
+    "version": "1.0",
+    "tool": {
+      "type": "function",
+      "function": {
+        "name": "query_card_adoption",
+        "description": "Card inclusion C1-001 in percent or total copies C1-002. NOVA has 007 and 012. 脡ON has 001.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "set_code": {
+              "enum": [
+                "NOVA",
+                "ÉON"
+              ],
+              "title": "Set Code",
+              "type": "string"
+            },
+            "start": {
+              "default": "2026-01-12",
+              "enum": [
+                "2026-01-05",
+                "2026-01-12",
+                "2026-01-19"
+              ],
+              "title": "Start",
+              "type": "string",
+              "description": "default=2026-01-12"
+            },
+            "end": {
+              "default": "2026-01-19",
+              "enum": [
+                "2026-01-12",
+                "2026-01-19",
+                "2026-01-26"
+              ],
+              "title": "End",
+              "type": "string",
+              "description": "default=2026-01-19"
+            },
+            "period": {
+              "default": "week",
+              "enum": [
+                "week",
+                "total"
+              ],
+              "title": "Period",
+              "type": "string",
+              "description": "default=week"
+            },
+            "metric": {
+              "enum": [
+                "C1-001",
+                "C1-002"
+              ],
+              "title": "Metric",
+              "type": "string"
+            },
+            "collector_number": {
+              "description": "Exact printing string including leading zeros. Omit for ranking.",
+              "title": "Collector Number",
+              "enum": [
+                "007",
+                "012",
+                "001"
+              ],
+              "type": "string"
+            },
+            "top": {
+              "default": 5,
+              "description": "Maximum printings per period. minimum=1 maximum=5 default=5",
+              "maximum": 5,
+              "minimum": 1,
+              "title": "Top",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "set_code",
+            "metric"
+          ],
+          "title": "CardQuery",
+          "type": "object"
+        }
+      }
+    },
+    "input": {
+      "additionalProperties": false,
+      "properties": {
+        "set_code": {
+          "enum": [
+            "NOVA",
+            "ÉON"
+          ],
+          "title": "Set Code",
+          "type": "string"
+        },
+        "start": {
+          "default": "2026-01-12",
+          "enum": [
+            "2026-01-05",
+            "2026-01-12",
+            "2026-01-19"
+          ],
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "default": "2026-01-19",
+          "enum": [
+            "2026-01-12",
+            "2026-01-19",
+            "2026-01-26"
+          ],
+          "title": "End",
+          "type": "string"
+        },
+        "period": {
+          "default": "week",
+          "enum": [
+            "week",
+            "total"
+          ],
+          "title": "Period",
+          "type": "string"
+        },
+        "metric": {
+          "enum": [
+            "C1-001",
+            "C1-002"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "collector_number": {
+          "anyOf": [
+            {
+              "enum": [
+                "007",
+                "012",
+                "001"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Exact printing string including leading zeros. Omit for ranking.",
+          "title": "Collector Number"
+        },
+        "top": {
+          "default": 5,
+          "description": "Maximum printings per period.",
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Top",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "set_code",
+        "metric"
+      ],
+      "title": "CardQuery",
+      "type": "object"
+    },
+    "output": {
+      "$defs": {
+        "Row": {
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "enum": [
+                "2026-01-05",
+                "2026-01-12",
+                "2026-01-19"
+              ],
+              "title": "Start",
+              "type": "string"
+            },
+            "collector_number": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "007",
+                    "012",
+                    "001"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Collector Number"
+            },
+            "numerator": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Numerator"
+            },
+            "denominator": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Denominator"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Value"
+            },
+            "status": {
+              "enum": [
+                "available",
+                "missing"
+              ],
+              "title": "Status",
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "collector_number",
+            "numerator",
+            "denominator",
+            "value",
+            "status"
+          ],
+          "title": "Row",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "set_code": {
+          "enum": [
+            "NOVA",
+            "ÉON"
+          ],
+          "title": "Set Code",
+          "type": "string"
+        },
+        "metric": {
+          "enum": [
+            "C1-001",
+            "C1-002",
+            "C2-001",
+            "C2-002"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "percent",
+            "copies"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/Row"
+          },
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source",
+        "set_code",
+        "metric",
+        "unit",
+        "rows"
+      ],
+      "title": "Adoption",
+      "type": "object"
+    }
+  },
+  "explain_set_growth": {
+    "version": "1.0",
+    "tool": {
+      "type": "function",
+      "function": {
+        "name": "explain_set_growth",
+        "description": "Explain weekly usage share change by printing in percentage points.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "set_code": {
+              "enum": [
+                "NOVA",
+                "ÉON"
+              ],
+              "title": "Set Code",
+              "type": "string"
+            },
+            "previous": {
+              "enum": [
+                "2026-01-05",
+                "2026-01-12",
+                "2026-01-19"
+              ],
+              "title": "Previous",
+              "type": "string"
+            },
+            "current": {
+              "enum": [
+                "2026-01-05",
+                "2026-01-12",
+                "2026-01-19"
+              ],
+              "title": "Current",
+              "type": "string"
+            }
+          },
+          "required": [
+            "set_code",
+            "previous",
+            "current"
+          ],
+          "title": "Growth",
+          "type": "object"
+        }
+      }
+    },
+    "input": {
+      "additionalProperties": false,
+      "properties": {
+        "set_code": {
+          "enum": [
+            "NOVA",
+            "ÉON"
+          ],
+          "title": "Set Code",
+          "type": "string"
+        },
+        "previous": {
+          "enum": [
+            "2026-01-05",
+            "2026-01-12",
+            "2026-01-19"
+          ],
+          "title": "Previous",
+          "type": "string"
+        },
+        "current": {
+          "enum": [
+            "2026-01-05",
+            "2026-01-12",
+            "2026-01-19"
+          ],
+          "title": "Current",
+          "type": "string"
+        }
+      },
+      "required": [
+        "set_code",
+        "previous",
+        "current"
+      ],
+      "title": "Growth",
+      "type": "object"
+    },
+    "output": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "set_code": {
+          "enum": [
+            "NOVA",
+            "ÉON"
+          ],
+          "title": "Set Code",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "available",
+            "missing"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "previous": {
+          "enum": [
+            "2026-01-05",
+            "2026-01-12",
+            "2026-01-19"
+          ],
+          "title": "Previous",
+          "type": "string"
+        },
+        "current": {
+          "enum": [
+            "2026-01-05",
+            "2026-01-12",
+            "2026-01-19"
+          ],
+          "title": "Current",
+          "type": "string"
+        },
+        "denominators": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Denominators",
+          "type": "array"
+        },
+        "change_pp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Change Pp"
+        },
+        "contributions_pp": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "007",
+              "012",
+              "001"
+            ]
+          },
+          "title": "Contributions Pp",
+          "type": "object"
+        },
+        "residual_pp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Residual Pp"
+        }
+      },
+      "required": [
+        "source",
+        "set_code",
+        "status",
+        "previous",
+        "current",
+        "denominators",
+        "change_pp",
+        "contributions_pp",
+        "residual_pp"
+      ],
+      "title": "Change",
+      "type": "object"
+    }
+  }
+}

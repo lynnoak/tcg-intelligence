@@ -1,0 +1,543 @@
+{
+  "I1": {
+    "tool": "query_set_adoption",
+    "version": "2.0",
+    "dataset": "fiction-2",
+    "acquisition": "20260406T000000Z-dab22026",
+    "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+    "metric": "penetration_rate",
+    "metric_id": "C2-002",
+    "unit": "proportion",
+    "filters": {
+      "mode": "single_entity",
+      "set_code": "F07",
+      "start": "2026-03-02",
+      "end": "2026-03-09",
+      "period": "total",
+      "top": 5,
+      "metric": "penetration_rate"
+    },
+    "status": "available",
+    "coverage": [
+      {
+        "events": 4,
+        "eligible_decks": 156,
+        "decklist_coverage": 0.9523809523809523,
+        "structural_coverage": 0.975,
+        "status": "sufficient"
+      }
+    ],
+    "rows": [
+      {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end_exclusive": "2026-03-09",
+        "value": 0.6730769230769231,
+        "status": "available",
+        "numerator": 105,
+        "denominator": 156
+      }
+    ],
+    "limitations": "Recorded competitive deck usage only. No sales, inventory, ownership or print-run inference."
+  },
+  "I2": {
+    "tool": "query_card_adoption",
+    "version": "2.0",
+    "dataset": "fiction-2",
+    "acquisition": "20260406T000000Z-dab22026",
+    "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+    "metric": "total_copies",
+    "metric_id": "C1-002",
+    "unit": "copies",
+    "filters": {
+      "mode": "single_entity",
+      "set_code": "F07",
+      "start": "2026-03-02",
+      "end": "2026-03-09",
+      "period": "total",
+      "top": 5,
+      "metric": "total_copies",
+      "collector_number": "007"
+    },
+    "status": "available",
+    "coverage": [
+      {
+        "events": 4,
+        "eligible_decks": 156,
+        "decklist_coverage": 0.9523809523809523,
+        "structural_coverage": 0.975,
+        "status": "sufficient"
+      }
+    ],
+    "rows": [
+      {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end_exclusive": "2026-03-09",
+        "value": 48.0,
+        "status": "available",
+        "collector_number": "007",
+        "numerator": 48
+      }
+    ],
+    "limitations": "Recorded competitive deck usage only. No sales, inventory, ownership or print-run inference."
+  },
+  "I3": {
+    "tool": "get_set_forecast",
+    "version": "2.0",
+    "dataset": "fiction-2",
+    "acquisition": "20260406T000000Z-dab22026",
+    "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+    "metric": "usage_share",
+    "metric_id": "C2-001",
+    "unit": "proportion",
+    "filters": {
+      "set_code": "F07",
+      "metric": "usage_share",
+      "target_week": "2026-04-06"
+    },
+    "status": "available",
+    "coverage": [
+      {
+        "events": 4,
+        "eligible_decks": 156,
+        "decklist_coverage": 0.9523809523809523,
+        "structural_coverage": 0.975,
+        "status": "sufficient"
+      }
+    ],
+    "rows": [
+      {
+        "set_code": "F07",
+        "start": "2026-04-06",
+        "end_exclusive": "2026-04-13",
+        "value": 0.057692307692307696,
+        "status": "available"
+      }
+    ],
+    "limitations": "Frozen synthetic forecast only. No live prediction or guarantee.",
+    "forecast": {
+      "forecast_origin": "2026-04-06T00:00:00Z",
+      "origin_week": "2026-03-30",
+      "target_week": "2026-04-06",
+      "method": "Last Value",
+      "family": "baseline",
+      "selected": true,
+      "final_mae_pp": 0.9045584045584046,
+      "evaluated_rows": 24,
+      "uncertainty": "unquantified"
+    },
+    "evaluation_sha256": "74c1fdcf55cfe870f530d81fbc0d74ce1b07ac0487dc8f5245c2436719f29ace"
+  },
+  "P1": {
+    "tool": "query_set_adoption",
+    "version": "2.0",
+    "dataset": "fiction-2",
+    "acquisition": "20260406T000000Z-dab22026",
+    "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+    "metric": "penetration_rate",
+    "metric_id": "C2-002",
+    "unit": "proportion",
+    "filters": {
+      "mode": "single_entity",
+      "set_code": "F03",
+      "start": "2026-03-02",
+      "end": "2026-03-09",
+      "period": "total",
+      "top": 5,
+      "metric": "penetration_rate"
+    },
+    "status": "available",
+    "coverage": [
+      {
+        "events": 4,
+        "eligible_decks": 156,
+        "decklist_coverage": 0.9523809523809523,
+        "structural_coverage": 0.975,
+        "status": "sufficient"
+      }
+    ],
+    "rows": [
+      {
+        "set_code": "F03",
+        "start": "2026-03-02",
+        "end_exclusive": "2026-03-09",
+        "value": 0.48717948717948717,
+        "status": "available",
+        "numerator": 76,
+        "denominator": 156
+      }
+    ],
+    "limitations": "Recorded competitive deck usage only. No sales, inventory, ownership or print-run inference."
+  },
+  "P2": {
+    "tool": "query_card_adoption",
+    "version": "2.0",
+    "dataset": "fiction-2",
+    "acquisition": "20260406T000000Z-dab22026",
+    "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+    "metric": "inclusion_rate",
+    "metric_id": "C1-001",
+    "unit": "proportion",
+    "filters": {
+      "mode": "single_entity",
+      "set_code": "F07",
+      "start": "2026-03-02",
+      "end": "2026-03-09",
+      "period": "total",
+      "top": 5,
+      "metric": "inclusion_rate",
+      "collector_number": "007"
+    },
+    "status": "available",
+    "coverage": [
+      {
+        "events": 4,
+        "eligible_decks": 156,
+        "decklist_coverage": 0.9523809523809523,
+        "structural_coverage": 0.975,
+        "status": "sufficient"
+      }
+    ],
+    "rows": [
+      {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end_exclusive": "2026-03-09",
+        "value": 0.07692307692307693,
+        "status": "available",
+        "collector_number": "007",
+        "numerator": 12,
+        "denominator": 156
+      }
+    ],
+    "limitations": "Recorded competitive deck usage only. No sales, inventory, ownership or print-run inference."
+  },
+  "P3": {
+    "tool": "explain_set_growth",
+    "version": "2.0",
+    "dataset": "fiction-2",
+    "acquisition": "20260406T000000Z-dab22026",
+    "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+    "metric": "usage_share",
+    "metric_id": "C2-001",
+    "unit": "proportion",
+    "filters": {
+      "set_code": "F07",
+      "previous": "2026-02-23",
+      "current": "2026-03-02",
+      "period": "week"
+    },
+    "status": "available",
+    "coverage": [
+      {
+        "events": 4,
+        "eligible_decks": 156,
+        "decklist_coverage": 0.9523809523809523,
+        "structural_coverage": 0.975,
+        "status": "sufficient"
+      },
+      {
+        "events": 4,
+        "eligible_decks": 156,
+        "decklist_coverage": 0.9523809523809523,
+        "structural_coverage": 0.975,
+        "status": "sufficient"
+      }
+    ],
+    "rows": [
+      {
+        "set_code": "F07",
+        "start": "2026-02-23",
+        "end_exclusive": "2026-03-02",
+        "value": 0.08247863247863248,
+        "status": "available",
+        "numerator": 772,
+        "denominator": 9360
+      },
+      {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end_exclusive": "2026-03-09",
+        "value": 0.050854700854700854,
+        "status": "available",
+        "numerator": 476,
+        "denominator": 9360
+      }
+    ],
+    "limitations": "Signed percentage points reconcile usage shares. No causal inference.",
+    "growth": {
+      "change_pp": -3.1623931623931623,
+      "contributors": [
+        {
+          "collector_number": "016",
+          "contribution_pp": -0.5128205128205128
+        },
+        {
+          "collector_number": "007",
+          "contribution_pp": -0.42735042735042733
+        },
+        {
+          "collector_number": "008",
+          "contribution_pp": -0.42735042735042733
+        },
+        {
+          "collector_number": "002",
+          "contribution_pp": -0.38461538461538464
+        },
+        {
+          "collector_number": "010",
+          "contribution_pp": -0.38461538461538464
+        }
+      ],
+      "other_pp": -1.0256410256410255
+    }
+  },
+  "P4": {
+    "tool": "get_set_forecast",
+    "version": "2.0",
+    "dataset": "fiction-2",
+    "acquisition": "20260406T000000Z-dab22026",
+    "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+    "metric": "penetration_rate",
+    "metric_id": "C2-002",
+    "unit": "proportion",
+    "filters": {
+      "set_code": "F03",
+      "metric": "penetration_rate",
+      "target_week": "2026-04-06"
+    },
+    "status": "available",
+    "coverage": [
+      {
+        "events": 4,
+        "eligible_decks": 156,
+        "decklist_coverage": 0.9523809523809523,
+        "structural_coverage": 0.975,
+        "status": "sufficient"
+      }
+    ],
+    "rows": [
+      {
+        "set_code": "F03",
+        "start": "2026-04-06",
+        "end_exclusive": "2026-04-13",
+        "value": 0.26282051282051283,
+        "status": "available"
+      }
+    ],
+    "limitations": "Frozen synthetic forecast only. No live prediction or guarantee.",
+    "forecast": {
+      "forecast_origin": "2026-04-06T00:00:00Z",
+      "origin_week": "2026-03-30",
+      "target_week": "2026-04-06",
+      "method": "Last Value",
+      "family": "baseline",
+      "selected": true,
+      "final_mae_pp": 4.166666666666667,
+      "evaluated_rows": 24,
+      "uncertainty": "unquantified"
+    },
+    "evaluation_sha256": "74c1fdcf55cfe870f530d81fbc0d74ce1b07ac0487dc8f5245c2436719f29ace"
+  },
+  "P5": {
+    "tool": "get_set_anomalies",
+    "version": "2.0",
+    "dataset": "fiction-2",
+    "acquisition": "20260406T000000Z-dab22026",
+    "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+    "metric": "penetration_rate",
+    "metric_id": "C2-002",
+    "unit": "proportion",
+    "filters": {
+      "set_code": "F07",
+      "metric": "penetration_rate",
+      "week": "2026-03-02",
+      "method": "Median / MAD"
+    },
+    "status": "adoption anomaly",
+    "coverage": [
+      {
+        "events": 4,
+        "eligible_decks": 156,
+        "decklist_coverage": 0.9523809523809523,
+        "structural_coverage": 0.975,
+        "status": "sufficient"
+      }
+    ],
+    "rows": [
+      {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end_exclusive": "2026-03-09",
+        "value": 0.6730769230769231,
+        "status": "adoption anomaly"
+      }
+    ],
+    "limitations": "Method assessment applies to the set-week. Metric context is separate. Scores are not probabilities.",
+    "anomaly": {
+      "method": "Median / MAD",
+      "score": 7.08215297450425,
+      "median": 0.33653846153846156,
+      "reference_weeks": [
+        "2026-02-23",
+        "2026-02-16",
+        "2026-02-09",
+        "2026-02-02",
+        "2026-01-26",
+        "2026-01-19"
+      ],
+      "metric_status": "adoption anomaly",
+      "method_status": "adoption anomaly",
+      "assessment": "flagged"
+    },
+    "evaluation_sha256": "4fb12da6c943e58797df9f45be2a3a3b508e94854da600206365b0388825ba6f"
+  },
+  "P6": {
+    "tool": "query_card_adoption",
+    "version": "2.0",
+    "dataset": "fiction-2",
+    "acquisition": "20260406T000000Z-dab22026",
+    "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+    "metric": "total_copies",
+    "metric_id": "C1-002",
+    "unit": "copies",
+    "filters": {
+      "mode": "ranking",
+      "set_code": "F07",
+      "start": "2026-03-02",
+      "end": "2026-03-09",
+      "period": "total",
+      "top": 3,
+      "metric": "total_copies",
+      "collector_number": null
+    },
+    "status": "available",
+    "coverage": [
+      {
+        "events": 4,
+        "eligible_decks": 156,
+        "decklist_coverage": 0.9523809523809523,
+        "structural_coverage": 0.975,
+        "status": "sufficient"
+      }
+    ],
+    "rows": [
+      {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end_exclusive": "2026-03-09",
+        "value": 56.0,
+        "status": "available",
+        "collector_number": "003",
+        "numerator": 56
+      },
+      {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end_exclusive": "2026-03-09",
+        "value": 48.0,
+        "status": "available",
+        "collector_number": "007",
+        "numerator": 48
+      },
+      {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end_exclusive": "2026-03-09",
+        "value": 44.0,
+        "status": "available",
+        "collector_number": "014",
+        "numerator": 44
+      }
+    ],
+    "limitations": "Recorded competitive deck usage only. No sales, inventory, ownership or print-run inference."
+  },
+  "P7": {
+    "tool": "query_set_adoption",
+    "version": "2.0",
+    "dataset": "fiction-2",
+    "acquisition": "20260406T000000Z-dab22026",
+    "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+    "metric": "usage_share",
+    "metric_id": "C2-001",
+    "unit": "proportion",
+    "filters": {
+      "mode": "single_entity",
+      "set_code": "F07",
+      "start": "2026-03-02",
+      "end": "2026-03-09",
+      "period": "total",
+      "top": 5,
+      "metric": "usage_share"
+    },
+    "status": "available",
+    "coverage": [
+      {
+        "events": 4,
+        "eligible_decks": 156,
+        "decklist_coverage": 0.9523809523809523,
+        "structural_coverage": 0.975,
+        "status": "sufficient"
+      }
+    ],
+    "rows": [
+      {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end_exclusive": "2026-03-09",
+        "value": 0.050854700854700854,
+        "status": "available",
+        "numerator": 476,
+        "denominator": 9360
+      }
+    ],
+    "limitations": "Recorded competitive deck usage only. No sales, inventory, ownership or print-run inference."
+  },
+  "P8": {
+    "tool": "get_set_forecast",
+    "version": "2.0",
+    "dataset": "fiction-2",
+    "acquisition": "20260406T000000Z-dab22026",
+    "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+    "metric": "penetration_rate",
+    "metric_id": "C2-002",
+    "unit": "proportion",
+    "filters": {
+      "set_code": "F07",
+      "metric": "penetration_rate",
+      "target_week": "2026-04-13"
+    },
+    "status": "unavailable",
+    "coverage": [
+      {
+        "events": 4,
+        "eligible_decks": 156,
+        "decklist_coverage": 0.9523809523809523,
+        "structural_coverage": 0.975,
+        "status": "sufficient"
+      }
+    ],
+    "rows": [
+      {
+        "set_code": "F07",
+        "start": "2026-04-13",
+        "end_exclusive": "2026-04-20",
+        "status": "unavailable"
+      }
+    ],
+    "limitations": "Frozen synthetic forecast only. No live prediction or guarantee. Requested target absent. Metadata describes the stored target.",
+    "forecast": {
+      "forecast_origin": "2026-04-06T00:00:00Z",
+      "origin_week": "2026-03-30",
+      "target_week": "2026-04-06",
+      "method": "Last Value",
+      "family": "baseline",
+      "selected": true,
+      "final_mae_pp": 4.166666666666667,
+      "evaluated_rows": 24,
+      "uncertainty": "unquantified"
+    },
+    "evaluation_sha256": "74c1fdcf55cfe870f530d81fbc0d74ce1b07ac0487dc8f5245c2436719f29ace"
+  }
+}

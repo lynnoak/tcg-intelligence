@@ -1,0 +1,777 @@
+{
+  "version": "2.0",
+  "output": {
+    "$defs": {
+      "Assessment": {
+        "additionalProperties": false,
+        "properties": {
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "median": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median"
+          },
+          "reference_weeks": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reference Weeks",
+            "type": "array"
+          },
+          "metric_status": {
+            "title": "Metric Status",
+            "type": "string"
+          },
+          "method_status": {
+            "title": "Method Status",
+            "type": "string"
+          },
+          "assessment": {
+            "enum": [
+              "normal",
+              "flagged",
+              "unassessable"
+            ],
+            "title": "Assessment",
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "score",
+          "median",
+          "reference_weeks",
+          "metric_status",
+          "method_status",
+          "assessment"
+        ],
+        "title": "Assessment",
+        "type": "object"
+      },
+      "Contribution": {
+        "additionalProperties": false,
+        "properties": {
+          "collector_number": {
+            "title": "Collector Number",
+            "type": "string"
+          },
+          "contribution_pp": {
+            "title": "Contribution Pp",
+            "type": "number"
+          }
+        },
+        "required": [
+          "collector_number",
+          "contribution_pp"
+        ],
+        "title": "Contribution",
+        "type": "object"
+      },
+      "Coverage": {
+        "additionalProperties": false,
+        "properties": {
+          "events": {
+            "title": "Events",
+            "type": "integer"
+          },
+          "eligible_decks": {
+            "title": "Eligible Decks",
+            "type": "integer"
+          },
+          "decklist_coverage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decklist Coverage"
+          },
+          "structural_coverage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Structural Coverage"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "events",
+          "eligible_decks",
+          "decklist_coverage",
+          "structural_coverage",
+          "status"
+        ],
+        "title": "Coverage",
+        "type": "object"
+      },
+      "ForecastDetails": {
+        "additionalProperties": false,
+        "properties": {
+          "forecast_origin": {
+            "title": "Forecast Origin",
+            "type": "string"
+          },
+          "origin_week": {
+            "title": "Origin Week",
+            "type": "string"
+          },
+          "target_week": {
+            "title": "Target Week",
+            "type": "string"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "family": {
+            "enum": [
+              "baseline",
+              "experimental"
+            ],
+            "title": "Family",
+            "type": "string"
+          },
+          "selected": {
+            "title": "Selected",
+            "type": "boolean"
+          },
+          "final_mae_pp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Mae Pp"
+          },
+          "evaluated_rows": {
+            "title": "Evaluated Rows",
+            "type": "integer"
+          },
+          "uncertainty": {
+            "title": "Uncertainty",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "forecast_origin",
+          "origin_week",
+          "target_week",
+          "method",
+          "family",
+          "selected",
+          "final_mae_pp",
+          "evaluated_rows",
+          "uncertainty",
+          "reason"
+        ],
+        "title": "ForecastDetails",
+        "type": "object"
+      },
+      "GrowthDetails": {
+        "additionalProperties": false,
+        "properties": {
+          "change_pp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Pp"
+          },
+          "contributors": {
+            "items": {
+              "$ref": "#/$defs/Contribution"
+            },
+            "maxItems": 5,
+            "title": "Contributors",
+            "type": "array"
+          },
+          "other_pp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Pp"
+          }
+        },
+        "required": [
+          "change_pp",
+          "contributors",
+          "other_pp"
+        ],
+        "title": "GrowthDetails",
+        "type": "object"
+      },
+      "Observation": {
+        "additionalProperties": false,
+        "properties": {
+          "set_code": {
+            "title": "Set Code",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "string"
+          },
+          "end_exclusive": {
+            "title": "End Exclusive",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "collector_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Collector Number"
+          },
+          "numerator": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Numerator"
+          },
+          "denominator": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Denominator"
+          }
+        },
+        "required": [
+          "set_code",
+          "start",
+          "end_exclusive",
+          "value",
+          "status"
+        ],
+        "title": "Observation",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "execution_id": {
+        "title": "Execution Id",
+        "type": "string"
+      },
+      "tool": {
+        "title": "Tool",
+        "type": "string"
+      },
+      "version": {
+        "default": "2.0",
+        "title": "Version",
+        "type": "string"
+      },
+      "dataset": {
+        "title": "Dataset",
+        "type": "string"
+      },
+      "acquisition": {
+        "title": "Acquisition",
+        "type": "string"
+      },
+      "batch_id": {
+        "title": "Batch Id",
+        "type": "string"
+      },
+      "metric": {
+        "anyOf": [
+          {
+            "enum": [
+              "penetration_rate",
+              "usage_share",
+              "top5_concentration"
+            ],
+            "type": "string"
+          },
+          {
+            "enum": [
+              "inclusion_rate",
+              "total_copies",
+              "mean_copies_per_including_deck"
+            ],
+            "type": "string"
+          }
+        ],
+        "title": "Metric"
+      },
+      "metric_id": {
+        "title": "Metric Id",
+        "type": "string"
+      },
+      "unit": {
+        "enum": [
+          "proportion",
+          "copies",
+          "copies_per_deck"
+        ],
+        "title": "Unit",
+        "type": "string"
+      },
+      "filters": {
+        "additionalProperties": true,
+        "title": "Filters",
+        "type": "object"
+      },
+      "status": {
+        "title": "Status",
+        "type": "string"
+      },
+      "coverage": {
+        "items": {
+          "$ref": "#/$defs/Coverage"
+        },
+        "maxItems": 20,
+        "title": "Coverage",
+        "type": "array"
+      },
+      "rows": {
+        "items": {
+          "$ref": "#/$defs/Observation"
+        },
+        "maxItems": 20,
+        "title": "Rows",
+        "type": "array"
+      },
+      "limitations": {
+        "title": "Limitations",
+        "type": "string"
+      },
+      "growth": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/GrowthDetails"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "forecast": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ForecastDetails"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "anomaly": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Assessment"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "evaluation_sha256": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Evaluation Sha256"
+      }
+    },
+    "required": [
+      "tool",
+      "dataset",
+      "acquisition",
+      "batch_id",
+      "metric",
+      "metric_id",
+      "unit",
+      "filters",
+      "status",
+      "coverage",
+      "rows",
+      "limitations"
+    ],
+    "title": "Result",
+    "type": "object"
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "query_set_adoption",
+        "description": "Set adoption. Penetration counts decks, usage share counts copies. Omit set_code to rank sets.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "default": "single_entity",
+              "enum": [
+                "single_entity",
+                "ranking",
+                "time_series"
+              ],
+              "title": "Mode",
+              "type": "string",
+              "description": "default=single_entity"
+            },
+            "set_code": {
+              "title": "Set Code",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "type": "string"
+            },
+            "start": {
+              "title": "Start",
+              "type": "string"
+            },
+            "end": {
+              "description": "Exclusive UTC date",
+              "title": "End",
+              "type": "string"
+            },
+            "period": {
+              "default": "total",
+              "enum": [
+                "total",
+                "week",
+                "month"
+              ],
+              "title": "Period",
+              "type": "string",
+              "description": "default=total"
+            },
+            "top": {
+              "default": 5,
+              "maximum": 20,
+              "minimum": 1,
+              "title": "Top",
+              "type": "integer",
+              "description": "minimum=1 maximum=20 default=5"
+            },
+            "metric": {
+              "enum": [
+                "penetration_rate",
+                "usage_share",
+                "top5_concentration"
+              ],
+              "title": "Metric",
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "metric"
+          ],
+          "title": "SetRequest",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "query_card_adoption",
+        "description": "Played printing inclusion or copies. For ranking omit collector_number and optionally filter set_code.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "default": "single_entity",
+              "enum": [
+                "single_entity",
+                "ranking",
+                "time_series"
+              ],
+              "title": "Mode",
+              "type": "string",
+              "description": "default=single_entity"
+            },
+            "set_code": {
+              "title": "Set Code",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "type": "string"
+            },
+            "start": {
+              "title": "Start",
+              "type": "string"
+            },
+            "end": {
+              "description": "Exclusive UTC date",
+              "title": "End",
+              "type": "string"
+            },
+            "period": {
+              "default": "total",
+              "enum": [
+                "total",
+                "week",
+                "month"
+              ],
+              "title": "Period",
+              "type": "string",
+              "description": "default=total"
+            },
+            "top": {
+              "default": 5,
+              "maximum": 20,
+              "minimum": 1,
+              "title": "Top",
+              "type": "integer",
+              "description": "minimum=1 maximum=20 default=5"
+            },
+            "metric": {
+              "enum": [
+                "inclusion_rate",
+                "total_copies",
+                "mean_copies_per_including_deck"
+              ],
+              "title": "Metric",
+              "type": "string"
+            },
+            "collector_number": {
+              "description": "Exact string with leading zeros. Omit for ranking.",
+              "title": "Collector Number",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "metric"
+          ],
+          "title": "CardRequest",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "explain_set_growth",
+        "description": "Decompose usage share change by printing between two period starts.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "set_code": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "title": "Set Code",
+              "type": "string"
+            },
+            "previous": {
+              "title": "Previous",
+              "type": "string"
+            },
+            "current": {
+              "title": "Current",
+              "type": "string"
+            },
+            "period": {
+              "default": "week",
+              "enum": [
+                "week",
+                "month"
+              ],
+              "title": "Period",
+              "type": "string",
+              "description": "default=week"
+            }
+          },
+          "required": [
+            "set_code",
+            "previous",
+            "current"
+          ],
+          "title": "GrowthRequest",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_set_forecast",
+        "description": "Look up a frozen one-week forecast by target Monday.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "set_code": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "title": "Set Code",
+              "type": "string"
+            },
+            "metric": {
+              "enum": [
+                "penetration_rate",
+                "usage_share"
+              ],
+              "title": "Metric",
+              "type": "string"
+            },
+            "target_week": {
+              "title": "Target Week",
+              "type": "string"
+            }
+          },
+          "required": [
+            "set_code",
+            "metric",
+            "target_week"
+          ],
+          "title": "ForecastRequest",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_set_anomalies",
+        "description": "Inspect set anomaly assessment and metric reference for a Monday.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "set_code": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "title": "Set Code",
+              "type": "string"
+            },
+            "metric": {
+              "enum": [
+                "penetration_rate",
+                "usage_share",
+                "top5_concentration"
+              ],
+              "title": "Metric",
+              "type": "string"
+            },
+            "week": {
+              "title": "Week",
+              "type": "string"
+            },
+            "method": {
+              "default": "Median / MAD",
+              "enum": [
+                "Median / MAD",
+                "Isolation Forest"
+              ],
+              "title": "Method",
+              "type": "string",
+              "description": "default=Median / MAD"
+            }
+          },
+          "required": [
+            "set_code",
+            "metric",
+            "week"
+          ],
+          "title": "AnomalyRequest",
+          "type": "object"
+        }
+      }
+    }
+  ]
+}

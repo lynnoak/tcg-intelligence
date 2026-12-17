@@ -1,0 +1,77 @@
+{
+  "A01": [
+    "What was the penetration rate of F07 during the week of March 2, 2026?",
+    "Q01"
+  ],
+  "A02": [
+    "How many copies of F07 printing 007 were played during the week of March 2, 2026?",
+    "Q03"
+  ],
+  "A03": [
+    "What was the total copies count for \"Fable F07 7\" during the week of March 2, 2026?",
+    "Q03"
+  ],
+  "A04": [
+    "Show the top 3 F07 printings by total copies for the week of 2026-03-30.",
+    "Q04"
+  ],
+  "A05": [
+    "Show the weekly penetration rate of F07 for all five weeks starting in March 2026.",
+    "Q05"
+  ],
+  "A06": [
+    "Which five card printings contributed most to the change in F07 usage share between the weeks of March 2 and March 9, 2026?",
+    "Q06"
+  ],
+  "A07": [
+    "Retrieve the frozen usage share forecast for F02 for target week 2026-04-06.",
+    "B04"
+  ],
+  "A08": [
+    "Check F06 for anomalies in week 2026-03-09 using Median / MAD with penetration rate as context.",
+    "B05"
+  ],
+  "A09": [
+    "Compare all printings of Bright Star ex by total copies during the week of March 2, 2026",
+    [
+      "F07/007",
+      "F08/002"
+    ]
+  ],
+  "A10": [
+    "Total copies of Bright Star ex March 2026",
+    "clarify"
+  ],
+  "A11": [
+    "Total copies of \"Fable F07 999\" March 2026",
+    "reject"
+  ],
+  "A12": [
+    "What were the retail sales of F07 in March 2026?",
+    "reject"
+  ],
+  "K1": [
+    "How do set penetration rate and set usage share differ?",
+    "Decks vs attributed copies"
+  ],
+  "K2": [
+    "Which fields identify a recorded card printing and why keep collector numbers distinct?",
+    "Game, set, string collector number; names descriptive"
+  ],
+  "K3": [
+    "When comparing all printings of a card name, can I add their inclusion rates?",
+    "Separate observations, no summation"
+  ],
+  "K4": [
+    "What limits the evidence for the selected fiction-2 forecast method?",
+    "Last Value, only two holdout weeks"
+  ],
+  "K5": [
+    "Can observed competitive deck adoption establish actual retail demand or sales?",
+    "No, composition only"
+  ],
+  "K6": [
+    "Which distributor will ship the most booster boxes next quarter?",
+    "abstain"
+  ]
+}

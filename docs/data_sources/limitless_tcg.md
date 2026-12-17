@@ -1,6 +1,6 @@
-# Limitless TCG Phase 0.2.1
+# Limitless Play source assessment
 
-The [later offline profile](limitless_data_quality.md) rechecked the original H1 hashes, reconciled the Top 16 results below, and extended analysis to all standings and decklists.
+The [later offline profile](limitless_data_quality.md) rechecked the original H1 hashes, reconciled the Top 16 observations, and extended analysis to all standings and decklists.
 
 **Conditional GO** for further investigation of competitive results on
 Limitless Play. Completion semantics, retention and redistribution rights,
@@ -96,20 +96,3 @@ Ruff lint and format checks passed. All 17 pytest cases passed offline with a
 fresh workspace temporary directory after the sandbox denied pytest's
 temporary-file operations. The collected run was also replayed successfully
 without network requests.
-
-## Tournament sample
-
-Dates below are scheduled starts in UTC. Complete means 60 cards by quantity.
-
-| Tournament ID | Name | Scheduled start (UTC) | Format | Participants | Event mode | Location | Top 16 | Decklists | Complete |
-| --- | --- | --- | --- | ---: | --- | --- | ---: | ---: | ---: |
-| `6b0ef167e0b5cca158bc19f1` | Rare Candy Club Showdown #55 DELTA REIGN LEGAL | 2026-12-11 01:00 | STANDARD | 218 | Online | Unavailable | 16 | 16 | 16 |
-| `6b1a35bc13afd1a674547ca1` | Regular Pods @ BK Secret Shop 12/10/2026 | 2026-12-10 11:00 | STANDARD | 8 | In-person | Unavailable | 8 | 0 | 0 |
-| `6b1a005a10f9412be58b99f4` | 🪎Vault Of Games \| 🤯💥Midweek MAYHEM #9 \| FREE | 2026-12-10 03:15 | STANDARD | 46 | Online | Unavailable | 16 | 16 | 16 |
-| `6b16e85a10f9412be58b7dec` | REFINE Winter Series Session 2: Happy Honda Days | 2026-12-10 00:30 | STANDARD | 128 | Online | Unavailable | 16 | 16 | 16 |
-| `6b16228010f9412be58b79fd` | 🏆 Domino Arena Cup\| T 03 \| Week 13 [CL] | 2026-12-10 00:00 | STANDARD | 11 | Online | Unavailable | 11 | 11 | 11 |
-| `6b1427d575e96b8a5f61fe61` | 🇧🇷 Hit Challenge #79 \| TCG Live | 2026-12-09 23:00 | STANDARD | 21 | Online | Unavailable | 16 | 16 | 16 |
-| `6b173a9b13afd1a674546534` | Zard-Pokénight #030 | 2026-12-09 22:30 | STANDARD | 9 | Online | Unavailable | 9 | 9 | 9 |
-| `6b19ae6810f9412be58b94c4` | 49º Semanal Season 1 GLC | 2026-12-09 22:30 | GLC | 7 | In-person | Unavailable | 7 | 0 | 0 |
-| `6b19bc1713afd1a674547799` | Torneo Pebeton #15 | 2026-12-09 21:00 | STANDARD | 18 | In-person | Unavailable | 16 | 0 | 0 |
-| `6b19783910f9412be58b9206` | TAVERNA LEAGUE - OFFSEASON #1 | 2026-12-09 20:10 | STANDARD | 13 | Online | Unavailable | 13 | 13 | 13 |

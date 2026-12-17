@@ -1,0 +1,149 @@
+{
+  "cases": [
+    {
+      "id": "B01",
+      "question": "Quel est le taux de pénétration de F02 pendant la dernière semaine disponible ? En français.",
+      "language": "fr",
+      "tool": "query_set_adoption",
+      "filters": {
+        "mode": "single_entity",
+        "set_code": "F02",
+        "start": "2026-03-30",
+        "end": "2026-04-06",
+        "period": "total",
+        "top": 5,
+        "metric": "penetration_rate"
+      },
+      "rows": [
+        [
+          "F02",
+          0.6666666666666666
+        ]
+      ]
+    },
+    {
+      "id": "B02",
+      "question": "Show the top 3 sets by usage share for the week of 2026-03-30.",
+      "language": "en",
+      "tool": "query_set_adoption",
+      "filters": {
+        "mode": "ranking",
+        "set_code": null,
+        "start": "2026-03-30",
+        "end": "2026-04-06",
+        "period": "total",
+        "top": 3,
+        "metric": "usage_share"
+      },
+      "rows": [
+        [
+          "F00",
+          0.1764957264957265
+        ],
+        [
+          "F06",
+          0.14358974358974358
+        ],
+        [
+          "F02",
+          0.14188034188034188
+        ]
+      ]
+    },
+    {
+      "id": "B03",
+      "question": "Give the weekly usage share of F03 for weeks starting in February 2026.",
+      "language": "en",
+      "tool": "query_set_adoption",
+      "filters": {
+        "mode": "time_series",
+        "set_code": "F03",
+        "start": "2026-02-02",
+        "end": "2026-03-02",
+        "period": "week",
+        "top": 5,
+        "metric": "usage_share"
+      },
+      "rows": [
+        [
+          "F03",
+          0.14273504273504273
+        ],
+        [
+          "F03",
+          0.1311965811965812
+        ],
+        [
+          "F03",
+          0.13333333333333333
+        ],
+        [
+          "F03",
+          0.08675213675213675
+        ]
+      ]
+    },
+    {
+      "id": "B04",
+      "question": "Retrieve the frozen usage share forecast for F02 for target week 2026-04-06.",
+      "language": "en",
+      "tool": "get_set_forecast",
+      "filters": {
+        "set_code": "F02",
+        "metric": "usage_share",
+        "target_week": "2026-04-06"
+      },
+      "rows": [
+        [
+          "F02",
+          0.14188034188034188
+        ]
+      ],
+      "method": "Last Value"
+    },
+    {
+      "id": "B05",
+      "question": "Check F06 for anomalies in week 2026-03-09 using Median / MAD with penetration rate as context.",
+      "language": "en",
+      "tool": "get_set_anomalies",
+      "filters": {
+        "set_code": "F06",
+        "metric": "penetration_rate",
+        "week": "2026-03-09",
+        "method": "Median / MAD"
+      },
+      "rows": [
+        [
+          "F06",
+          0.6794871794871795
+        ]
+      ],
+      "anomaly": {
+        "method": "Median / MAD",
+        "score": 1.9406400798975718,
+        "median": 0.3525641025641026,
+        "reference_weeks": [
+          "2026-03-02",
+          "2026-02-23",
+          "2026-02-16",
+          "2026-02-09",
+          "2026-02-02",
+          "2026-01-26",
+          "2026-01-19"
+        ],
+        "metric_status": "normal",
+        "method_status": "normal",
+        "assessment": "normal"
+      },
+      "threshold": 3.5
+    },
+    {
+      "id": "B06",
+      "question": "How many copies of printing 007 were played in the latest available week?",
+      "language": "en",
+      "tool": null,
+      "filters": null,
+      "rows": []
+    }
+  ]
+}

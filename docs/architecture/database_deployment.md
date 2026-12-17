@@ -22,7 +22,7 @@ Copy `.env.example` to an ignored `.env` when absent. Existing local credentials
 
 ## Setup and daily operations
 
-Run the [Quick Start](../../README.md#mongodb-quick-start) after checking the project name, container name, host port, volume and network for conflicts. `check_database.py` pings, reads server version where permitted, and reports initialization without creating collections. `initialize_database.py` inserts the stable metadata document if absent and rejects conflicting values. `check_mongodb.py` verifies synthetic CRUD, removes its temporary document, and updates one stable verification document.
+Run the [Quick Start](../dashboard.md#initialize-an-empty-demonstration-environment) after checking the project name, container name, host port, volume and network for conflicts. `check_database.py` pings, reads server version where permitted, and reports initialization without creating collections. `initialize_database.py` inserts the stable metadata document if absent and rejects conflicting values. `check_mongodb.py` verifies synthetic CRUD, removes its temporary document, and updates one stable verification document.
 
 The two write scripts require the intended database and a plain loopback URI. They verify the running container's Compose project and service labels, loopback binding, health and named volume. They also compare the MongoDB process identity obtained inside the container with the identity reached through PyMongo. They fail closed for an external or unexpected deployment. The general connection module and read-only health script can use separately authorized targets.
 

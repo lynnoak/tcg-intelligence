@@ -28,6 +28,7 @@ dist/
 /logs/
 /review/
 /secrets/
+.streamlit/secrets.toml
 /credentials.json
 *.log
 *.zip
@@ -44,3 +45,8 @@ data/processed/*
 !data/processed/.gitkeep
 data/sample/*
 !data/sample/.gitkeep
+
+/local_workspace/
+/AGENTS.md
+/.vscode/
+/notebooks/00_environment_check.ipynb

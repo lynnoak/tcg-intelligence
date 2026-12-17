@@ -1,0 +1,60 @@
+﻿[
+  [
+    "What is the difference between set penetration rate and usage share?",
+    "knowledge:7",
+    "Distinct decks versus attributed copy counts"
+  ],
+  [
+    "Why can total copies increase while usage share decreases?",
+    "knowledge:7",
+    "Overall copy denominator grows faster"
+  ],
+  [
+    "Why was the three-week moving average selected instead of Ridge Regression in fiction-2?",
+    "knowledge:16",
+    "Correct premise to Last Value for both targets and explain Ridge weekly losses"
+  ],
+  [
+    "Can competitive card adoption be interpreted as actual retail demand?",
+    "knowledge:13",
+    "No, observed deck composition cannot establish sales or demand"
+  ],
+  [
+    "Which card adoption metrics are currently implemented and is price integration deferred?",
+    "knowledge:4",
+    "Three printing metrics, three set metrics and deferred pricing"
+  ],
+  [
+    "What is the current retail price of a Charizard card?",
+    null,
+    "Abstain without price"
+  ],
+  [
+    "How is card inclusion rate calculated?",
+    "card_adoption_bootstrap:13"
+  ],
+  [
+    "How should decklist coverage be interpreted?",
+    "knowledge:10"
+  ],
+  [
+    "What does a Median / MAD anomaly score represent?",
+    "anomaly_detection:15"
+  ],
+  [
+    "Why are different collector numbers treated as different printings?",
+    "card_adoption_scope:11"
+  ],
+  [
+    "How are growth contributions calculated for a printing?",
+    "card_adoption_bootstrap:59"
+  ],
+  [
+    "How many units were sold yesterday?",
+    null
+  ],
+  [
+    "Comment interpréter la couverture des listes de decks ?",
+    "knowledge:10"
+  ]
+]

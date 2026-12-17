@@ -31,7 +31,7 @@ Each command requires an evidence context, output root under project `data/proce
 
 ## Quick Start
 
-Complete the [MongoDB Quick Start](../../README.md#mongodb-quick-start) for live synthetic apply. Use an unused eight-hex-digit database suffix for a fresh demo. Save the execution ID printed by the CLI so replay can name the exact prior run.
+Complete the [MongoDB Quick Start](../dashboard.md#initialize-an-empty-demonstration-environment) for live synthetic apply. Use an unused eight-hex-digit database suffix for a fresh demo. Save the execution ID printed by the CLI so replay can name the exact prior run.
 
 ```powershell
 $synthetic = @('--mode','synthetic','--evidence-context','synthetic','--output-dir','data/processed/pipeline/demo')

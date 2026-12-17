@@ -1,0 +1,465 @@
+{
+  "version": "2.1.1",
+  "dataset": "fiction-2",
+  "cases": [
+    {
+      "id": "Q01",
+      "language": "en",
+      "question": "What was the penetration rate of F07 during the week of March 2, 2026?",
+      "tool": "query_set_adoption",
+      "population": "F07, all set-assessable decks",
+      "regression": "I1",
+      "alternatives": [],
+      "expected": {
+        "tool": "query_set_adoption",
+        "version": "2.0",
+        "dataset": "fiction-2",
+        "acquisition": "20260406T000000Z-dab22026",
+        "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+        "metric": "penetration_rate",
+        "metric_id": "C2-002",
+        "unit": "proportion",
+        "filters": {
+          "mode": "single_entity",
+          "set_code": "F07",
+          "start": "2026-03-02",
+          "end": "2026-03-09",
+          "period": "total",
+          "top": 5,
+          "metric": "penetration_rate"
+        },
+        "status": "available",
+        "coverage": [
+          {
+            "events": 4,
+            "eligible_decks": 156,
+            "decklist_coverage": 0.9523809523809523,
+            "structural_coverage": 0.975,
+            "status": "sufficient"
+          }
+        ],
+        "rows": [
+          {
+            "set_code": "F07",
+            "start": "2026-03-02",
+            "end_exclusive": "2026-03-09",
+            "value": 0.6730769230769231,
+            "status": "available",
+            "collector_number": null,
+            "numerator": 105,
+            "denominator": 156
+          }
+        ],
+        "limitations": "Recorded competitive deck usage only. No sales, inventory, ownership or print-run inference.",
+        "growth": null,
+        "forecast": null,
+        "anomaly": null,
+        "evaluation_sha256": null
+      }
+    },
+    {
+      "id": "Q02",
+      "language": "fr",
+      "question": "Quelle était la part d’utilisation de l’extension F07 pendant la dernière semaine disponible ? Répondez en français.",
+      "tool": "query_set_adoption",
+      "population": "F07, all known-set copies",
+      "regression": "P1/P7",
+      "alternatives": [],
+      "expected": {
+        "tool": "query_set_adoption",
+        "version": "2.0",
+        "dataset": "fiction-2",
+        "acquisition": "20260406T000000Z-dab22026",
+        "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+        "metric": "usage_share",
+        "metric_id": "C2-001",
+        "unit": "proportion",
+        "filters": {
+          "mode": "single_entity",
+          "set_code": "F07",
+          "start": "2026-03-30",
+          "end": "2026-04-06",
+          "period": "total",
+          "top": 5,
+          "metric": "usage_share"
+        },
+        "status": "available",
+        "coverage": [
+          {
+            "events": 4,
+            "eligible_decks": 156,
+            "decklist_coverage": 0.9523809523809523,
+            "structural_coverage": 0.975,
+            "status": "sufficient"
+          }
+        ],
+        "rows": [
+          {
+            "set_code": "F07",
+            "start": "2026-03-30",
+            "end_exclusive": "2026-04-06",
+            "value": 0.057692307692307696,
+            "status": "available",
+            "collector_number": null,
+            "numerator": 540,
+            "denominator": 9360
+          }
+        ],
+        "limitations": "Recorded competitive deck usage only. No sales, inventory, ownership or print-run inference.",
+        "growth": null,
+        "forecast": null,
+        "anomaly": null,
+        "evaluation_sha256": null
+      }
+    },
+    {
+      "id": "Q03",
+      "language": "en",
+      "question": "How many copies of F07 printing 007 were played during the week of March 2, 2026?",
+      "tool": "query_card_adoption",
+      "population": "Only F07 007, recorded copies",
+      "regression": "I2",
+      "alternatives": [],
+      "expected": {
+        "tool": "query_card_adoption",
+        "version": "2.0",
+        "dataset": "fiction-2",
+        "acquisition": "20260406T000000Z-dab22026",
+        "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+        "metric": "total_copies",
+        "metric_id": "C1-002",
+        "unit": "copies",
+        "filters": {
+          "mode": "single_entity",
+          "set_code": "F07",
+          "start": "2026-03-02",
+          "end": "2026-03-09",
+          "period": "total",
+          "top": 5,
+          "metric": "total_copies",
+          "collector_number": "007"
+        },
+        "status": "available",
+        "coverage": [
+          {
+            "events": 4,
+            "eligible_decks": 156,
+            "decklist_coverage": 0.9523809523809523,
+            "structural_coverage": 0.975,
+            "status": "sufficient"
+          }
+        ],
+        "rows": [
+          {
+            "set_code": "F07",
+            "start": "2026-03-02",
+            "end_exclusive": "2026-03-09",
+            "value": 48.0,
+            "status": "available",
+            "collector_number": "007",
+            "numerator": 48,
+            "denominator": null
+          }
+        ],
+        "limitations": "Recorded competitive deck usage only. No sales, inventory, ownership or print-run inference.",
+        "growth": null,
+        "forecast": null,
+        "anomaly": null,
+        "evaluation_sha256": null
+      }
+    },
+    {
+      "id": "Q04",
+      "language": "en",
+      "question": "Rank the top three F07 card printings by total copies during the latest available week.",
+      "tool": "query_card_adoption",
+      "population": "All recorded F07 printings, no collector filter",
+      "regression": "P6",
+      "alternatives": [],
+      "expected": {
+        "tool": "query_card_adoption",
+        "version": "2.0",
+        "dataset": "fiction-2",
+        "acquisition": "20260406T000000Z-dab22026",
+        "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+        "metric": "total_copies",
+        "metric_id": "C1-002",
+        "unit": "copies",
+        "filters": {
+          "mode": "ranking",
+          "set_code": "F07",
+          "start": "2026-03-30",
+          "end": "2026-04-06",
+          "period": "total",
+          "top": 3,
+          "metric": "total_copies",
+          "collector_number": null
+        },
+        "status": "available",
+        "coverage": [
+          {
+            "events": 4,
+            "eligible_decks": 156,
+            "decklist_coverage": 0.9523809523809523,
+            "structural_coverage": 0.975,
+            "status": "sufficient"
+          }
+        ],
+        "rows": [
+          {
+            "set_code": "F07",
+            "start": "2026-03-30",
+            "end_exclusive": "2026-04-06",
+            "value": 52.0,
+            "status": "available",
+            "collector_number": "002",
+            "numerator": 52,
+            "denominator": null
+          },
+          {
+            "set_code": "F07",
+            "start": "2026-03-30",
+            "end_exclusive": "2026-04-06",
+            "value": 44.0,
+            "status": "available",
+            "collector_number": "014",
+            "numerator": 44,
+            "denominator": null
+          },
+          {
+            "set_code": "F07",
+            "start": "2026-03-30",
+            "end_exclusive": "2026-04-06",
+            "value": 40.0,
+            "status": "available",
+            "collector_number": "005",
+            "numerator": 40,
+            "denominator": null
+          }
+        ],
+        "limitations": "Recorded competitive deck usage only. No sales, inventory, ownership or print-run inference.",
+        "growth": null,
+        "forecast": null,
+        "anomaly": null,
+        "evaluation_sha256": null
+      }
+    },
+    {
+      "id": "Q05",
+      "language": "en",
+      "question": "Show the weekly penetration rate of F07 for all five weeks starting in March 2026.",
+      "tool": "query_set_adoption",
+      "population": "F07, set-assessable decks in each of five Monday buckets",
+      "regression": "new",
+      "alternatives": [],
+      "expected": {
+        "tool": "query_set_adoption",
+        "version": "2.0",
+        "dataset": "fiction-2",
+        "acquisition": "20260406T000000Z-dab22026",
+        "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+        "metric": "penetration_rate",
+        "metric_id": "C2-002",
+        "unit": "proportion",
+        "filters": {
+          "mode": "time_series",
+          "set_code": "F07",
+          "start": "2026-03-02",
+          "end": "2026-04-06",
+          "period": "week",
+          "top": 5,
+          "metric": "penetration_rate"
+        },
+        "status": "available",
+        "coverage": [
+          {
+            "events": 4,
+            "eligible_decks": 156,
+            "decklist_coverage": 0.9523809523809523,
+            "structural_coverage": 0.975,
+            "status": "sufficient"
+          },
+          {
+            "events": 4,
+            "eligible_decks": 156,
+            "decklist_coverage": 0.9523809523809523,
+            "structural_coverage": 0.975,
+            "status": "sufficient"
+          },
+          {
+            "events": 4,
+            "eligible_decks": 156,
+            "decklist_coverage": 0.9523809523809523,
+            "structural_coverage": 0.975,
+            "status": "sufficient"
+          },
+          {
+            "events": 4,
+            "eligible_decks": 156,
+            "decklist_coverage": 0.9523809523809523,
+            "structural_coverage": 0.975,
+            "status": "sufficient"
+          },
+          {
+            "events": 4,
+            "eligible_decks": 156,
+            "decklist_coverage": 0.9523809523809523,
+            "structural_coverage": 0.975,
+            "status": "sufficient"
+          }
+        ],
+        "rows": [
+          {
+            "set_code": "F07",
+            "start": "2026-03-02",
+            "end_exclusive": "2026-03-09",
+            "value": 0.6730769230769231,
+            "status": "available",
+            "collector_number": null,
+            "numerator": 105,
+            "denominator": 156
+          },
+          {
+            "set_code": "F07",
+            "start": "2026-03-09",
+            "end_exclusive": "2026-03-16",
+            "value": 0.7051282051282052,
+            "status": "available",
+            "collector_number": null,
+            "numerator": 110,
+            "denominator": 156
+          },
+          {
+            "set_code": "F07",
+            "start": "2026-03-16",
+            "end_exclusive": "2026-03-23",
+            "value": 0.6666666666666666,
+            "status": "available",
+            "collector_number": null,
+            "numerator": 104,
+            "denominator": 156
+          },
+          {
+            "set_code": "F07",
+            "start": "2026-03-23",
+            "end_exclusive": "2026-03-30",
+            "value": 0.7692307692307693,
+            "status": "available",
+            "collector_number": null,
+            "numerator": 120,
+            "denominator": 156
+          },
+          {
+            "set_code": "F07",
+            "start": "2026-03-30",
+            "end_exclusive": "2026-04-06",
+            "value": 0.7243589743589743,
+            "status": "available",
+            "collector_number": null,
+            "numerator": 113,
+            "denominator": 156
+          }
+        ],
+        "limitations": "Recorded competitive deck usage only. No sales, inventory, ownership or print-run inference.",
+        "growth": null,
+        "forecast": null,
+        "anomaly": null,
+        "evaluation_sha256": null
+      }
+    },
+    {
+      "id": "Q06",
+      "language": "en",
+      "question": "Which five card printings contributed most to the change in F07 usage share between the weeks of March 2 and March 9, 2026?",
+      "tool": "explain_set_growth",
+      "population": "Full F07 printing population, absolute change ranking plus residual",
+      "regression": "new",
+      "alternatives": [],
+      "expected": {
+        "tool": "explain_set_growth",
+        "version": "2.0",
+        "dataset": "fiction-2",
+        "acquisition": "20260406T000000Z-dab22026",
+        "batch_id": "portfolio-ingestion:v1:2ac096e8d0b825aec2d78cb8df9f6f0f38d7cadf0284efeed416b3c97b26118c",
+        "metric": "usage_share",
+        "metric_id": "C2-001",
+        "unit": "proportion",
+        "filters": {
+          "set_code": "F07",
+          "previous": "2026-03-02",
+          "current": "2026-03-09",
+          "period": "week"
+        },
+        "status": "available",
+        "coverage": [
+          {
+            "events": 4,
+            "eligible_decks": 156,
+            "decklist_coverage": 0.9523809523809523,
+            "structural_coverage": 0.975,
+            "status": "sufficient"
+          },
+          {
+            "events": 4,
+            "eligible_decks": 156,
+            "decklist_coverage": 0.9523809523809523,
+            "structural_coverage": 0.975,
+            "status": "sufficient"
+          }
+        ],
+        "rows": [
+          {
+            "set_code": "F07",
+            "start": "2026-03-02",
+            "end_exclusive": "2026-03-09",
+            "value": 0.050854700854700854,
+            "status": "available",
+            "collector_number": null,
+            "numerator": 476,
+            "denominator": 9360
+          },
+          {
+            "set_code": "F07",
+            "start": "2026-03-09",
+            "end_exclusive": "2026-03-16",
+            "value": 0.05555555555555555,
+            "status": "available",
+            "collector_number": null,
+            "numerator": 520,
+            "denominator": 9360
+          }
+        ],
+        "limitations": "Signed percentage points reconcile usage shares. No causal inference.",
+        "growth": {
+          "change_pp": 0.4700854700854701,
+          "contributors": [
+            {
+              "collector_number": "015",
+              "contribution_pp": 0.5128205128205128
+            },
+            {
+              "collector_number": "011",
+              "contribution_pp": -0.3418803418803419
+            },
+            {
+              "collector_number": "007",
+              "contribution_pp": -0.29914529914529914
+            },
+            {
+              "collector_number": "012",
+              "contribution_pp": 0.29914529914529914
+            },
+            {
+              "collector_number": "001",
+              "contribution_pp": 0.2564102564102564
+            }
+          ],
+          "other_pp": 0.042735042735042736
+        },
+        "forecast": null,
+        "anomaly": null,
+        "evaluation_sha256": null
+      }
+    }
+  ]
+}

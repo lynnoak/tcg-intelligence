@@ -1,0 +1,43 @@
+﻿[
+  [
+    "fiction-2",
+    "How many copies of Fable F07 7 were played during the week of March 2, 2026?",
+    [
+      "F07/007"
+    ]
+  ],
+  [
+    "fiction-2",
+    "How many copies of F07 printing 007 were played during the week of March 2, 2026?",
+    [
+      "F07/007"
+    ]
+  ],
+  [
+    "fixture",
+    "Penetration rate of Silver Garden March 2026",
+    [
+      "F07"
+    ]
+  ],
+  [
+    "fixture",
+    "Compare all printings of Bright Star ex by total copies during the week of March 2, 2026",
+    [
+      "F07/007",
+      "F08/002"
+    ]
+  ],
+  [
+    "fixture",
+    "Total copies of the latest printing of Bright Star ex March 2026",
+    [
+      "F08/002"
+    ]
+  ],
+  [
+    "fixture",
+    "Total copies of Bright Star ex March 2026",
+    "clarify"
+  ]
+]

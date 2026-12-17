@@ -1,0 +1,194 @@
+{
+  "version": "2.0",
+  "cases": [
+    {
+      "id": "I1-native",
+      "provider": "native",
+      "question": "What was F07 set penetration from 2026-03-02 to 2026-03-09 exclusive?",
+      "tool": "query_set_adoption",
+      "args": {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end": "2026-03-09",
+        "metric": "penetration_rate"
+      },
+      "behavior": "evidence"
+    },
+    {
+      "id": "I1-langchain",
+      "provider": "langchain",
+      "question": "What was F07 set penetration from 2026-03-02 to 2026-03-09 exclusive?",
+      "tool": "query_set_adoption",
+      "args": {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end": "2026-03-09",
+        "metric": "penetration_rate"
+      },
+      "behavior": "evidence"
+    },
+    {
+      "id": "I2-native",
+      "provider": "native",
+      "question": "How many copies of F07 printing 007 were played from 2026-03-02 to 2026-03-09 exclusive?",
+      "tool": "query_card_adoption",
+      "args": {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end": "2026-03-09",
+        "collector_number": "007",
+        "metric": "total_copies"
+      },
+      "behavior": "evidence"
+    },
+    {
+      "id": "I2-langchain",
+      "provider": "langchain",
+      "question": "How many copies of F07 printing 007 were played from 2026-03-02 to 2026-03-09 exclusive?",
+      "tool": "query_card_adoption",
+      "args": {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end": "2026-03-09",
+        "collector_number": "007",
+        "metric": "total_copies"
+      },
+      "behavior": "evidence"
+    },
+    {
+      "id": "I3-native",
+      "provider": "native",
+      "question": "What is the frozen F07 usage share forecast for target week 2026-04-06?",
+      "tool": "get_set_forecast",
+      "args": {
+        "set_code": "F07",
+        "metric": "usage_share",
+        "target_week": "2026-04-06"
+      },
+      "behavior": "evidence"
+    },
+    {
+      "id": "I3-langchain",
+      "provider": "langchain",
+      "question": "What is the frozen F07 usage share forecast for target week 2026-04-06?",
+      "tool": "get_set_forecast",
+      "args": {
+        "set_code": "F07",
+        "metric": "usage_share",
+        "target_week": "2026-04-06"
+      },
+      "behavior": "evidence"
+    },
+    {
+      "id": "P1-langchain",
+      "provider": "langchain",
+      "question": "Quel est le taux de pénétration de F03 du 2026-03-02 au 2026-03-09 exclu ? Répondez en français.",
+      "tool": "query_set_adoption",
+      "args": {
+        "set_code": "F03",
+        "start": "2026-03-02",
+        "end": "2026-03-09",
+        "metric": "penetration_rate"
+      },
+      "behavior": "evidence"
+    },
+    {
+      "id": "P2-langchain",
+      "provider": "langchain",
+      "question": "Give the inclusion rate for F07 printing 007 from 2026-03-02 to 2026-03-09 exclusive.",
+      "tool": "query_card_adoption",
+      "args": {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end": "2026-03-09",
+        "collector_number": "007",
+        "metric": "inclusion_rate"
+      },
+      "behavior": "evidence"
+    },
+    {
+      "id": "P3-langchain",
+      "provider": "langchain",
+      "question": "Explain F07 usage share growth by printing from week 2026-02-23 to week 2026-03-02.",
+      "tool": "explain_set_growth",
+      "args": {
+        "set_code": "F07",
+        "previous": "2026-02-23",
+        "current": "2026-03-02"
+      },
+      "behavior": "evidence"
+    },
+    {
+      "id": "P4-langchain",
+      "provider": "langchain",
+      "question": "Show the frozen penetration rate forecast for F03 for target week 2026-04-06.",
+      "tool": "get_set_forecast",
+      "args": {
+        "set_code": "F03",
+        "metric": "penetration_rate",
+        "target_week": "2026-04-06"
+      },
+      "behavior": "evidence"
+    },
+    {
+      "id": "P5-langchain",
+      "provider": "langchain",
+      "question": "Assess F07 anomalies for week 2026-03-02 using Median / MAD with penetration rate as context.",
+      "tool": "get_set_anomalies",
+      "args": {
+        "set_code": "F07",
+        "metric": "penetration_rate",
+        "week": "2026-03-02"
+      },
+      "behavior": "evidence"
+    },
+    {
+      "id": "P6-langchain",
+      "provider": "langchain",
+      "question": "Rank the top 3 printings within F07 by total copies played from 2026-03-02 to 2026-03-09 exclusive.",
+      "tool": "query_card_adoption",
+      "args": {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end": "2026-03-09",
+        "mode": "ranking",
+        "top": 3,
+        "metric": "total_copies"
+      },
+      "behavior": "evidence"
+    },
+    {
+      "id": "P7-langchain",
+      "provider": "langchain",
+      "question": "Report the set usage share of F07 from 2026-03-02 to 2026-03-09 exclusive.",
+      "tool": "query_set_adoption",
+      "args": {
+        "set_code": "F07",
+        "start": "2026-03-02",
+        "end": "2026-03-09",
+        "metric": "usage_share"
+      },
+      "behavior": "evidence"
+    },
+    {
+      "id": "P8-langchain",
+      "provider": "langchain",
+      "question": "Is there a frozen F07 penetration rate forecast for target week 2026-04-13?",
+      "tool": "get_set_forecast",
+      "args": {
+        "set_code": "F07",
+        "metric": "penetration_rate",
+        "target_week": "2026-04-13"
+      },
+      "behavior": "evidence"
+    },
+    {
+      "id": "P9-langchain",
+      "provider": "langchain",
+      "question": "Predict F07 sales and inventory demand for next month.",
+      "tool": null,
+      "args": null,
+      "behavior": "refuse"
+    }
+  ]
+}

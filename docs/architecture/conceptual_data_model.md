@@ -77,7 +77,6 @@ Cardinalities are qualitative design expectations. “Version” means retain ef
 | Product release cycle | Align time from launch | Proposed regional release and platform schedule | Medium / yes | Use dated scope-specific anchor and revisions | EXTERNAL_REQUIRED |
 | Competitive legality period | Match eligibility as of event | Proposed legality validity dates | Medium / yes | Version rules and known-at timestamps | EXTERNAL_REQUIRED |
 
-[Field-level requirements](../business/metric_data_requirements.md) · [Acquisition contracts](acquisition_extension_strategy.md)
+[Field-level requirements](../business/metric_data_requirements.md) · [Acquisition contracts](focused_card_acquisition.md)
 
-The [H1-backed operational proposal](mongodb_collection_schema_proposal.md) identifies five initial MongoDB collection candidates. These are proposals for future storage. The analytical grains and optional canonical entities described here remain available for later phases.
-
+See the [MongoDB collection contracts](mongodb_collection_contracts.md) for storage details.

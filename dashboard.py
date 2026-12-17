@@ -10,6 +10,7 @@ import streamlit as st
 from pymongo.errors import PyMongoError
 
 from tcg_intelligence.config import Settings
+from tcg_intelligence.entities import Catalog, fictional, normalized
 from tcg_intelligence.metrics.intelligence import entities, explain_set_growth, quality, values
 from tcg_intelligence.pipeline import private_analytics as private
 from tcg_intelligence.pipeline.dashboard_demo import (
@@ -85,7 +86,7 @@ def _percent(v: float | None) -> str:
     return "—" if v is None else f"{v:.1%}"
 
 
-def _growth(snapshot: dict, code: str) -> None:
+def _growth(snapshot: dict, code: str, catalog: Catalog) -> None:
     st.subheader("What changed in usage share?")
     release = snapshot.get("release_dates", RELEASES).get(code, date.min)
     periods = snapshot["periods"]
@@ -115,14 +116,17 @@ def _growth(snapshot: dict, code: str) -> None:
     if result["change_pp"] is None or release >= date.fromisoformat(ends[previous]):
         st.info("Comparison unavailable due to release timing or missing copy denominator.")
         return
-    _growth_chart(code, result)
+    _growth_chart(code, result, catalog)
 
 
-def _growth_chart(code: str, result: dict) -> None:
+def _growth_chart(code: str, result: dict, catalog: Catalog | None = None) -> None:
     st.metric("Usage share change", f"{result['change_pp']:+.3f} pp")
-    labels = [code + " · " + r["collector_number"] for r in result["contributors"]] + [
-        "Other Cards"
-    ]
+    labels = [
+        catalog.label(code, r["collector_number"])
+        if catalog
+        else f"{code} / {r['collector_number']} | {fictional(code, r['collector_number'])}"
+        for r in result["contributors"]
+    ] + ["Other Cards"]
     amounts = [r["contribution_pp"] for r in result["contributors"]] + [result["other_pp"]]
     fig = px.bar(
         x=amounts,
@@ -270,7 +274,9 @@ def research_forecast(row: dict, series: list, watch: list, report: dict, names:
         )
 
 
-def predictive(identity: dict | None = None, names: dict | None = None) -> None:
+def predictive(
+    identity: dict | None = None, names: dict | None = None, catalog: Catalog | None = None
+) -> None:
     from tcg_intelligence.ml.artifacts import read, verify
 
     real = identity is not None
@@ -469,10 +475,12 @@ def predictive(identity: dict | None = None, names: dict | None = None) -> None:
             "Lower MAE measures closeness to observed levels. Direction measures agreement on rise, fall or stability. A flat forecast may minimize error while missing changes. Its alphabetical tie ranking has no growth interpretation."
         )
     with monitor_tab:
-        _monitor(path, real, names)
+        _monitor(path, real, names, catalog)
 
 
-def _monitor(path: Path, real: bool = False, names: dict | None = None) -> None:
+def _monitor(
+    path: Path, real: bool = False, names: dict | None = None, catalog: Catalog | None = None
+) -> None:
     from tcg_intelligence.ml.anomaly_artifacts import load_monitor
 
     try:
@@ -621,7 +629,11 @@ def _monitor(path: Path, real: bool = False, names: dict | None = None) -> None:
                 name="Set signal",
             )
     fig.update_layout(
-        height=340, legend_title=None, yaxis_title=None, legend_orientation="h", legend_y=1.16
+        height=340,
+        legend_title=catalog.label(code) if catalog else code,
+        yaxis_title=None,
+        legend_orientation="h",
+        legend_y=1.16,
     )
     fig.update_xaxes(tickmode="array", tickvals=[r["week"] for r in series], tickformat="%b %d")
     st.plotly_chart(fig.update_yaxes(tickformat=".1%"))
@@ -652,7 +664,7 @@ def _monitor(path: Path, real: bool = False, names: dict | None = None) -> None:
         st.caption(
             " / ".join(f"{r['week']} with {r['denominator']:,} attributed copies" for r in periods)
         )
-        _growth_chart(code, row["growth"])
+        _growth_chart(code, row["growth"], catalog)
     if real:
         st.subheader("Historical monitoring coverage")
         st.caption(
@@ -719,7 +731,8 @@ def render() -> None:
     st.set_page_config(page_title="TCG Intelligence", layout="wide")
     st.sidebar.title("TCG Intelligence")
     page = st.sidebar.radio(
-        "Workspace", ["Set Intelligence", "Card Intelligence", "Predictive Intelligence"]
+        "Workspace",
+        ["Set Intelligence", "Card Intelligence", "Predictive Intelligence", "AI Analyst"],
     )
     cards = page.startswith("Card")
     st.title(page)
@@ -736,10 +749,31 @@ def render() -> None:
             "Dataset", ["Real Data — Portfolio v1", "Synthetic Demo — fiction-2"], key="mode"
         )
         real = mode.startswith("Real")
+    if page == "AI Analyst":
+        if settings.data_use_policy != "synthetic":
+            st.warning("AI Analyst requires the synthetic policy. Restart in Synthetic Demo mode.")
+            return
+        from tcg_intelligence.analyst import render_analyst
+
+        if (
+            st.radio("Mode", ["Data Analysis", "Knowledge Assistant"], horizontal=True)
+            == "Knowledge Assistant"
+        ):
+            from tcg_intelligence.knowledge_ui import render_knowledge
+
+            render_knowledge(settings.data_use_policy)
+        else:
+            render_analyst(settings, _growth_chart, TEAL)
+        return
     if real:
         try:
             identity = private.source_info(settings)
-            names, dates_by_set, card_names = private.metadata(paths(settings)[1] / "catalog-v2")
+            catalog = Catalog.portfolio(settings.data_use_policy, paths(settings)[1] / "catalog-v2")
+            names, dates_by_set, card_names = (
+                catalog.sets,
+                catalog.dates,
+                {(s, n): v for (_, s, n), v in catalog.cards.items()},
+            )
         except (ValueError, OSError, KeyError):
             st.error("Verified Portfolio v1 research evidence unavailable.")
             return
@@ -818,7 +852,7 @@ def render() -> None:
         f"{q['available']} available of {q['standings']} retained standings · {sample['printing_assessable_decks']} printing-assessable decks · {q['set_assessable_decks']} set-assessable decks · {q['known_set_copies']:,} attributed copies · Completion unknown for {sample['completion_status'].get('unknown', 0)} tournaments"
     )
     if page == "Predictive Intelligence":
-        predictive(identity, names)
+        predictive(identity, names, catalog)
         return
     snapshot = (
         private_fetch(identity, period, start, end) if real else fetch(period, start, end, v2)
@@ -827,9 +861,13 @@ def render() -> None:
     for part in snapshot["periods"]:
         part["release_dates"] = dates_by_set
 
+    if not real:
+        catalog = (
+            Catalog.fiction(set(entities(total, True))) if v2 else Catalog({}, {}, {}, "fiction-1")
+        )
+
     def display(key: tuple) -> str:
-        label = card_names.get(key) if key[1] else names.get(key[0])
-        return _label(key) + (" | " + label if label else "")
+        return catalog.label(*key)
 
     with st.expander("Period coverage and evidence", expanded=q["status"] != "sufficient"):
         st.caption(
@@ -854,6 +892,32 @@ def render() -> None:
         st.sidebar.text_input("Collector number", key=f"number-{run}").strip() if cards else None
     )
     keys = entities(total, cards, code, number)
+    if cards and catalog.cards:
+        names_available = sorted(
+            {catalog.cards.get(("PTCG", s, n)) for s, n in keys} - {None, ""}, key=normalized
+        )
+        selected = st.sidebar.selectbox(
+            "Card name",
+            names_available,
+            index=None,
+            placeholder="Search observed card names",
+            key=f"name-{run}-{code}-{number}",
+        )
+        if selected:
+            match = catalog.resolve(selected, code, number or None, "clarify")
+            keys = [k for k in keys if ("PTCG", *k) in match.identities]
+            if len(keys) > 1:
+                choice = st.sidebar.selectbox(
+                    "Choose a printing",
+                    keys,
+                    index=None,
+                    format_func=display,
+                    key=f"printing-{run}-{selected}-{code}",
+                )
+                if not choice:
+                    st.info("Several observed printings share this name. Select one printing.")
+                    return
+                keys = [choice]
     if not keys:
         st.warning("No observed results for this selection.")
         return
@@ -914,11 +978,11 @@ def render() -> None:
     fig.update_traces(connectgaps=False)
     st.plotly_chart(
         fig.update_layout(
-            legend_title=None, yaxis_title=None, legend_orientation="h", legend_y=1.12
+            legend_title=display(key), yaxis_title=None, legend_orientation="h", legend_y=1.12
         ).update_yaxes(tickformat=".2%" if cards else ".0%")
     )
     if not cards:
-        _growth(snapshot, key[0])
+        _growth(snapshot, key[0], catalog)
     st.subheader("Source printings" if cards else "Set comparison")
     search = st.text_input("Search identity", key=f"search-{run}-{cards}")
     shown = table[table.Identity.str.contains(search, case=False, regex=False)].sort_values(

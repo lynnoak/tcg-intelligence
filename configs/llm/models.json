@@ -1,0 +1,57 @@
+{
+  "version": "2.1.1",
+  "default": "qwen2.5:7b",
+  "settings": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "seed": 42,
+    "stream": false,
+    "keep_alive": "5m",
+    "concurrency": 1
+  },
+  "models": [
+    {
+      "tag": "qwen2.5:7b",
+      "role": "baseline",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "capabilities": [
+        "completion",
+        "tools"
+      ],
+      "thinking": null,
+      "license": "Apache-2.0",
+      "quantization": "Q4_K_M",
+      "status": "planned"
+    },
+    {
+      "tag": "qwen3.5:4b",
+      "role": "candidate",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "capabilities": [
+        "completion",
+        "tools",
+        "vision",
+        "thinking"
+      ],
+      "thinking": false,
+      "license": "Apache-2.0",
+      "quantization": "Q4_K_M",
+      "status": "planned"
+    },
+    {
+      "tag": "ministral-3:3b",
+      "role": "alternative",
+      "digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+      "capabilities": [
+        "completion",
+        "tools",
+        "vision"
+      ],
+      "thinking": null,
+      "license": "Apache-2.0",
+      "quantization": "Q4_K_M",
+      "status": "planned"
+    }
+  ]
+}

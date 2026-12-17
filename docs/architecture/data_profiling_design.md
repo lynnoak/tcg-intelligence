@@ -1,19 +1,6 @@
-# Automated data profiling technical design
+# Offline data profiling
 
-Phase 0.2.2b.0 proposed a local, offline profiler for already-acquired snapshots. Phase 0.2.2b.1 implements generic traversal, shape discovery and conditional missingness. Phase 0.2.2b.2 adds bounded scalar statistics, observed key candidates and explicit relationship diagnostics. The existing Limitless investigator remains the acquisition and inspection baseline. [Schema discovery](schema_discovery_implementation.md) · [Statistical profiling](statistical_profiling_implementation.md)
-
-## Repository evidence and reuse
-
-The H1 live manifest for run `20261210T142049Z-f8e714e7` records 22 successful responses. A read-only check verified each original response hash and inspected one game catalog, one tournament list, ten details objects and ten standings arrays. The 479 standings contain 455 integer and 24 null placements. At full standings grain, the decklist member appeared as an object 446 times, as explicit null 25 times and was absent eight times. The Top 16 output is a separate 128-row slice with 97 available lists. Object presence alone establishes neither deck availability under a business rule nor completeness. Event completion remains unverified. The raw sample and existing five inspection outputs provide local regression evidence, subject to the existing permission scope. [Phase 0.2.1 evidence](../data_sources/limitless_tcg.md) · [Observed paths](../data_sources/limitless_api_schema.md)
-
-| Existing component | Reuse decision |
-| --- | --- |
-| `Settings` in `src/tcg_intelligence/config.py` | Reuse project-relative paths and local configuration conventions during integration. Keep traversal independent of environment loading. |
-| Investigator manifest, SHA-256 checks, JSON validation and replay | Use manifest/file membership and hash verification as the adapter input contract. Reuse parsing and hashing patterns. The profiler reads original files directly. The current CLI's replay writes a new run, which is unnecessary for profiling. HTTP transport stays in the investigator. |
-| `field_value`, `field_paths`, `coverage` | Reuse the absent-value sentinel and test intent. Replace dot splitting and record-level missingness semantics in the new design. The existing traversal handles objects, skips nested decklist paths, and folds a blocked parent into missing. |
-| `write_json`, `write_jsonl`, `write_csv` | Reuse UTF-8 and standard library serialization patterns. Keep report contracts versioned and separate from investigator output. |
-| `parse_date`, `valid_placement`, `top16`, `inspect_decklist` | Use as reference behavior for source/domain rules. Preserve all standings in profiling and make Top N a separate cohort. Keep completion evidence and legality separate from date, rank and quantity checks. |
-| Existing pytest cases | Preserve synthetic missing/null, unordered and duplicate placements, small event, missing deck and export checks. HTTPX mock tests continue to guard acquisition. New generic tests need no HTTP client. |
+Profile authorized snapshots before normalization. The [output contracts](profiling_output_contracts.md) define denominators and missingness. Use [quality guardrails](../business/data_quality_guardrails.md) to interpret coverage.
 
 ## Three layers
 
@@ -25,7 +12,7 @@ The H1 live manifest for run `20261210T142049Z-f8e714e7` records 22 successful r
 
 The initial adapter emits catalogs, list items, detail objects, standing rows and optional deck/card children. Keep lists and details separate source entities and profile joins before proposing canonical views. Identify standings using the parent tournament from manifest request context and a source row pointer. Rank is an attribute. Decks use the standing snapshot and deck slot. Card entries use group and array index, preserving collector number text and original source-set codes. Keep opaque provider, game and entity namespaces for identifiers. Preserve snapshots from multiple runs and require an explicit as-of policy when selecting a logical event view.
 
-### Proposed modules
+### Module responsibilities
 
 The generic layer currently consists of `paths.py`, `parsing.py`, `schema.py`, `reports.py`, `equality.py`, `statistics.py`, `keys.py`, and `relationships.py`. The paths below show the broader design, including future modules.
 
@@ -92,18 +79,3 @@ Illustrative registry fragment for an existing metric. Profiles link their findi
 ```
 
 Structural checks assess presence, shape, types and join fields. Semantic checks require evidence about interpretation, permission, scoped stability and mapping. Analytical checks evaluate eligible cohort, coverage, sample support and comparability. Use `pass`, `fail`, `unknown`, or `not_applicable` per evaluated check, with reasons and evidence references. A structural pass cannot establish semantic or analytical readiness. Allow conditions, alternative evidence requirements and explicit unmet external dependencies without treating omissions as false passes.
-
-## Implementation and review gates
-
-| Phase | Scope and deliverables | Dependencies | Acceptance and offline tests | Risks and limits |
-| --- | --- | --- | --- | --- |
-| 0.2.2b.0 | Technical design, report contracts, decisions and exact-file review bundle | Existing H1 snapshots and business definitions | Inspect locally, verify hashes, check docs and archive allowlist, run diff/status checks | H1 is recent and completion is unknown |
-| 0.2.2b.1 | Generic typed paths, recursive traversal, type counts, collection summaries and conditional missingness | Reviewed path and denominator contract | Synthetic scalar/object/array roots, empty and mixed nodes, escaped/dynamic keys, ragged arrays, blocked ancestors, booleans vs integers, stable ordering, zero denominators and traversal limits | Path explosion and differing coverage grains |
-| 0.2.2b.2 | Generic scalar distributions, cardinality, candidate keys/relationships and exact join diagnostics | b.1 and approved enumeration limits | Synthetic repeated runs, incomplete/composite keys, disjoint domains, partial matches, namespace collisions, empty cohorts and many-to-many fan-out. Reconcile all join counts. | Small samples, false matches and high-cardinality cost |
-| 0.2.2b.3.0 | Dedicated MongoDB and connectivity | Docker Compose and PyMongo | Verify ownership, health, idempotent initialization, synthetic CRUD and persistence after recreation. | Local unauthenticated development setup. |
-| 0.2.2b.3.1–3.3 | Profile real Limitless data, then design the adapter, domain rules and MongoDB loading | b.1–b.2 and authorized local fixtures | Validate observed contracts and lineage before proposing collection schemas. Cover failed or modified manifests and representative source data shapes before loading. | Unknown completion and source shape changes. |
-| 0.2.2b.4 | Versioned KPI registry, requirement evaluation and Markdown synchronization | b.1–b.3 plus reviewed business definitions | Validate canonical ID parity, referential integrity, missing dependencies and independent readiness states on synthetic reports. Keep formula ownership in Markdown. | False readiness from structural success and catalog drift |
-| 0.2.2b.5 | Offline CLI, structured outputs, audit documentation and integration checks | b.1–b.4 | Run deterministic end-to-end fixture twice. Verify errors, provenance, no network paths, redaction and run-directory isolation. Compare approved H1 aggregates locally. | Partial runs, insensitive comparison baselines and accidental disclosure |
-
-Phase b.1 uses typed paths and conditional denominators, validated with synthetic fixtures. Unresolved decisions include discovery caps for larger corpora, sensitive-field distribution policy, representation of large dynamic maps, future multi-run snapshot resolution rules and handling of unusually large artifacts. Initial availability is bounded by H1 source access and rights. [Output contracts](profiling_output_contracts.md)
-

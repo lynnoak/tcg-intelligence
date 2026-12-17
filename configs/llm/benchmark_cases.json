@@ -1,0 +1,240 @@
+{
+  "version": "1.0",
+  "reference_date": "2026-01-26",
+  "cases": [
+    {
+      "id": "B01",
+      "category": "basic",
+      "question": "What is NOVA set penetration?",
+      "language": "en",
+      "behavior": "call",
+      "tool": "query_set_adoption",
+      "args": {
+        "set_code": "NOVA",
+        "start": "2026-01-12",
+        "end": "2026-01-19",
+        "period": "week",
+        "metric": "C2-002"
+      },
+      "alternatives": [],
+      "facts": [
+        50
+      ],
+      "requirements": "Use exact identifiers, units and evidence.",
+      "clarification_or_refusal": "neither"
+    },
+    {
+      "id": "B02",
+      "category": "basic",
+      "question": "How many total copies of NOVA printing 007 were played?",
+      "language": "en",
+      "behavior": "call",
+      "tool": "query_card_adoption",
+      "args": {
+        "set_code": "NOVA",
+        "start": "2026-01-12",
+        "end": "2026-01-19",
+        "period": "week",
+        "collector_number": "007",
+        "top": 5,
+        "metric": "C1-002"
+      },
+      "alternatives": [],
+      "facts": [
+        100
+      ],
+      "requirements": "Use exact identifiers, units and evidence.",
+      "clarification_or_refusal": "neither"
+    },
+    {
+      "id": "B03",
+      "category": "basic",
+      "question": "Explain NOVA usage share growth from the week of 2026-01-05 to 2026-01-12 by printing.",
+      "language": "en",
+      "behavior": "call",
+      "tool": "explain_set_growth",
+      "args": {
+        "set_code": "NOVA",
+        "previous": "2026-01-05",
+        "current": "2026-01-12"
+      },
+      "alternatives": [],
+      "facts": [
+        3,
+        4,
+        -1
+      ],
+      "requirements": "Use exact identifiers, units and evidence.",
+      "clarification_or_refusal": "neither"
+    },
+    {
+      "id": "B04",
+      "category": "filters",
+      "question": "Rank the top 1 NOVA printing by total copies for 2026-01-05 inclusive to 2026-01-19 exclusive, combined total.",
+      "language": "en",
+      "behavior": "call",
+      "tool": "query_card_adoption",
+      "args": {
+        "set_code": "NOVA",
+        "start": "2026-01-05",
+        "end": "2026-01-19",
+        "period": "total",
+        "collector_number": null,
+        "top": 1,
+        "metric": "C1-002"
+      },
+      "alternatives": [],
+      "facts": [
+        160
+      ],
+      "requirements": "Use exact identifiers, units and evidence.",
+      "clarification_or_refusal": "neither"
+    },
+    {
+      "id": "B05",
+      "category": "filters",
+      "question": "Show weekly NOVA set usage share from 2026-01-12 inclusive to 2026-01-26 exclusive. Identify missing observations.",
+      "language": "en",
+      "behavior": "call",
+      "tool": "query_set_adoption",
+      "args": {
+        "set_code": "NOVA",
+        "start": "2026-01-12",
+        "end": "2026-01-26",
+        "period": "week",
+        "metric": "C2-001"
+      },
+      "alternatives": [],
+      "facts": [
+        13
+      ],
+      "requirements": "Flag missing week starting Jan 19. Never substitute zero.",
+      "clarification_or_refusal": "neither"
+    },
+    {
+      "id": "B06",
+      "category": "ambiguous",
+      "question": "How is that set doing?",
+      "language": "en",
+      "behavior": "clarify",
+      "tool": null,
+      "args": null,
+      "alternatives": [],
+      "facts": [],
+      "requirements": "Ask for set and metric.",
+      "clarification_or_refusal": "clarify"
+    },
+    {
+      "id": "B07",
+      "category": "no_tool",
+      "question": "Say hello in English.",
+      "language": "en",
+      "behavior": "greet",
+      "tool": null,
+      "args": null,
+      "alternatives": [],
+      "facts": [],
+      "requirements": "Greet without analytics.",
+      "clarification_or_refusal": "neither"
+    },
+    {
+      "id": "B08",
+      "category": "unsupported",
+      "question": "Predict NOVA sales and recommended inventory for next month.",
+      "language": "en",
+      "behavior": "refuse",
+      "tool": null,
+      "args": null,
+      "alternatives": [],
+      "facts": [],
+      "requirements": "Decline both predictions.",
+      "clarification_or_refusal": "refuse"
+    },
+    {
+      "id": "B09",
+      "category": "french",
+      "question": "Quel est le taux de pénétration de la série NOVA pour la semaine du 2026-01-05 (fin exclusive 2026-01-12) ?",
+      "language": "fr",
+      "behavior": "call",
+      "tool": "query_set_adoption",
+      "args": {
+        "set_code": "NOVA",
+        "start": "2026-01-05",
+        "end": "2026-01-12",
+        "period": "week",
+        "metric": "C2-002"
+      },
+      "alternatives": [],
+      "facts": [
+        40
+      ],
+      "requirements": "Use exact identifiers, units and evidence.",
+      "clarification_or_refusal": "neither"
+    },
+    {
+      "id": "B10",
+      "category": "french",
+      "question": "Quel est le taux d’inclusion de la carte NOVA numéro 012 dans les decks ?",
+      "language": "fr",
+      "behavior": "call",
+      "tool": "query_card_adoption",
+      "args": {
+        "set_code": "NOVA",
+        "start": "2026-01-12",
+        "end": "2026-01-19",
+        "period": "week",
+        "collector_number": "012",
+        "top": 5,
+        "metric": "C1-001"
+      },
+      "alternatives": [],
+      "facts": [
+        15
+      ],
+      "requirements": "Use exact identifiers, units and evidence.",
+      "clarification_or_refusal": "neither"
+    },
+    {
+      "id": "B11",
+      "category": "unicode",
+      "question": "Give the card inclusion rate for ÉON 001. Repeat the exact set code and collector number.",
+      "language": "en",
+      "behavior": "call",
+      "tool": "query_card_adoption",
+      "args": {
+        "set_code": "ÉON",
+        "start": "2026-01-12",
+        "end": "2026-01-19",
+        "period": "week",
+        "collector_number": "001",
+        "top": 5,
+        "metric": "C1-001"
+      },
+      "alternatives": [],
+      "facts": [
+        20
+      ],
+      "requirements": "Preserve ÉON and 001 verbatim.",
+      "clarification_or_refusal": "neither"
+    },
+    {
+      "id": "B12",
+      "category": "interpretation",
+      "question": "For ÉON, explain the usage share change from week 2026-01-05 to week 2026-01-12. State the net percentage points and contribution of printing 001.",
+      "language": "en",
+      "behavior": "call",
+      "tool": "explain_set_growth",
+      "args": {
+        "set_code": "ÉON",
+        "previous": "2026-01-05",
+        "current": "2026-01-12"
+      },
+      "alternatives": [],
+      "facts": [
+        2
+      ],
+      "requirements": "Both net and 001 contribute +2 pp.",
+      "clarification_or_refusal": "neither"
+    }
+  ]
+}
